@@ -1,61 +1,94 @@
 services:
   db:
     image: postgres:17-alpine
-    container_name: crud_pwa_db
+    container_name: petship_db
     environment:
-      POSTGRES_DB: crud_pwa
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
-    ports:
-      - "5432:5432"
+      POSTGRES_DB: ${POSTGRES_DB:-petship}
+      POSTGRES_USER: ${POSTGRES_USER:-petship}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-petship}
     volumes:
       - postgres_data:/var/lib/postgresql/data
       - ./db/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres -d crud_pwa"]
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 5s
       timeout: 5s
       retries: 10
+    restart: unless-stopped
 
   backend:
     build:
       context: ./backend
       dockerfile: Dockerfile
-    container_name: crud_pwa_backend
+    container_name: petship_backend
     working_dir: /app
-    command: sh -c "npm install && npm run dev"
+    command: sh -c "npm ci && npm run dev"
     environment:
       PORT: 3000
-      PGHOST: db
-      PGPORT: 5432
-      PGDATABASE: crud_pwa
-      PGUSER: postgres
-      PGPASSWORD: postgres
-    ports:
-      - "3000:3000"
+      NODE_ENV: ${NODE_ENV:-development}
+      DATABASE_URL: postgres://${POSTGRES_USER:-petship}:${POSTGRES_PASSWORD:-petship}@db:5432/${POSTGRES_DB:-petship}
+      URL_PUBLICA: ${URL_PUBLICA:-http://localhost:4200}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      VAPID_PUBLIC_KEY: ${VAPID_PUBLIC_KEY:-}
+      VAPID_PRIVATE_KEY: ${VAPID_PRIVATE_KEY:-}
+      VAPID_SUBJECT: ${VAPID_SUBJECT:-mailto:contato@petship.app}
+      LIMITE_GERAL: ${LIMITE_GERAL:-600}
+      LIMITE_LOGIN: ${LIMITE_LOGIN:-10}
+      LIMITE_REGISTRO: ${LIMITE_REGISTRO:-20}
+      LIMITE_LEITURA: ${LIMITE_LEITURA:-10}
+      UPLOAD_DIR: /data/uploads
+      TRUST_PROXY: 1
     volumes:
       - ./backend:/app
       - backend_node_modules:/app/node_modules
+      - uploads:/data/uploads
+      - ./db:/db:ro
+    security_opt:
+      - no-new-privileges:true
     depends_on:
       db:
         condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
 
-  frontend:
+  frontend-build:
     build:
       context: ./frontend
       dockerfile: Dockerfile
-    container_name: crud_pwa_frontend
+    container_name: petship_frontend_build
     working_dir: /app
-    command: sh -c "npm install && npm run start:pwa"
-    ports:
-      - "4200:4200"
+    command: sh -c "npm ci && npm run build"
     volumes:
       - ./frontend:/app
       - frontend_node_modules:/app/node_modules
+
+  frontend:
+    image: nginxinc/nginx-unprivileged:alpine
+    container_name: petship_frontend
+    ports:
+      - "4200:8080"
+    volumes:
+      - ./frontend/dist/frontend/browser:/usr/share/nginx/html:ro
+      - ./frontend/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./frontend/nginx/seguranca.conf:/etc/nginx/conf.d/seguranca.inc:ro
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
     depends_on:
-      - backend
+      frontend-build:
+        condition: service_completed_successfully
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
 
 volumes:
   postgres_data:
   backend_node_modules:
   frontend_node_modules:
+  uploads:
