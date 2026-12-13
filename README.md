@@ -8,8 +8,7 @@ O front é um **PWA em Angular 22**, baseado no exemplo `crud-pwa-angular-node`.
 
 MVP (Bloco A): coleira com QR code, alerta de pet perdido e adoção por ONGs.
 
-**Figma:** [protótipo navegável](https://www.figma.com/proto/rDzVyhCzpYuiqvEObCKu0B/Untitled?node-id=1-273) ·
-[arquivo de design](https://www.figma.com/design/rDzVyhCzpYuiqvEObCKu0B/Untitled?node-id=1-273)
+**Figma:** https://www.figma.com/design/rDzVyhCzpYuiqvEObCKu0B/Untitled?node-id=1-273&t=0loUztU0woW260vm-1
 (telas em `docs/figma/`, plugin que monta o protótipo em `figma-plugin/`).
 
 ## Arquitetura
