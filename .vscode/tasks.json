@@ -1,0 +1,38 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Petship: subir tudo (Docker)",
+      "type": "shell",
+      "command": "docker compose up --build",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Petship: parar",
+      "type": "shell",
+      "command": "docker compose down",
+      "problemMatcher": []
+    },
+    {
+      "label": "Petship: popular dados de demonstração",
+      "type": "shell",
+      "command": "node e2e/popular-demo.mjs http://localhost:4200",
+      "problemMatcher": []
+    },
+    {
+      "label": "Petship: testes (unitários + segurança)",
+      "type": "shell",
+      "command": "docker compose exec db sh -c 'createdb -U $POSTGRES_USER petship_teste 2>/dev/null; true'; docker compose exec backend sh -c 'TEST_DATABASE_URL=${DATABASE_URL%/*}/petship_teste npm test'",
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "Petship: recriar banco (apaga os dados)",
+      "type": "shell",
+      "command": "docker compose down -v; docker compose up --build",
+      "isBackground": true,
+      "problemMatcher": []
+    }
+  ]
+}

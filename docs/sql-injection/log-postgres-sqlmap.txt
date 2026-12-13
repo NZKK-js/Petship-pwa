@@ -1,0 +1,27 @@
+Comandos SQL executados no log:      148773
+Blocos de parâmetros ($1, $2...):    148773
+Erros de sintaxe SQL no PostgreSQL:  0
+
+payload                        no texto do SQL    como parâmetro
+pg_sleep                                     0              1532
+UNION SELECT                                 0               674
+UNION ALL SELECT                             0                 0
+DROP TABLE pets                              0                 0
+OR '1'='1                                    0                 0
+OR 1=1                                       0                 0
+COPY (SELECT                                 0                 0
+pg_read_file                                 0                 0
+1=CAST(                                      0                 0
+SET tipo='ong'                               0                 0
+INSERT INTO usuarios(nome)                   0                 0
+CHR(                                         0              1351
+GENERATE_SERIES                              0              1615
+CASE WHEN                                    0              2473
+MD5(                                         0                 0
+CURRENT_SCHEMA                               0                 0
+
+Exemplo real do log (payload time-based gravado num campo):
+  SQL:        execute <unnamed>: INSERT INTO leituras (coleira_id, lat, lng, mensagem, contato) VALUES ($1, $2, $3, $4, $5) RETURNIN...
+  Parâmetro:  parameters: $1 = '2384f0e9-30f8-4917-bd17-a74640b2d700', $2 = '-19.75', $3 = '-47.93', $4 = 'achei);SELECT PG_SLEEP(5)...
+
+RESULTADO: OK — nenhum payload entrou no texto do SQL; todos foram tratados como dados.

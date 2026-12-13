@@ -1,0 +1,181 @@
+
+================ POST /api/auth/login (JSON: email, senha)
+[18:57:00] [WARNING] heuristic (basic) test shows that (custom) POST parameter 'JSON email' might not be SQL injectable
+[18:57:04] [WARNING] (custom) POST parameter 'JSON email' does not seem to be injectable
+[18:57:04] [INFO] (custom) POST parameter 'JSON senha' appears to be dynamic
+[18:57:04] [WARNING] heuristic (basic) test shows that (custom) POST parameter 'JSON senha' might not be SQL injectable
+[18:57:39] [WARNING] (custom) POST parameter 'JSON senha' does not seem to be injectable
+[18:57:39] [WARNING] heuristic (basic) test shows that parameter 'User-Agent' might not be SQL injectable
+[18:58:18] [WARNING] parameter 'User-Agent' does not seem to be injectable
+[18:58:18] [WARNING] heuristic (basic) test shows that parameter 'Referer' might not be SQL injectable
+[18:58:57] [WARNING] parameter 'Referer' does not seem to be injectable
+[18:58:57] [WARNING] heuristic (basic) test shows that parameter 'Host' might not be SQL injectable
+[18:59:34] [WARNING] parameter 'Host' does not seem to be injectable
+[18:59:34] [CRITICAL] all tested parameters do not appear to be injectable. If you suspect that there is some kind of protection mechanism involved (e.g. WAF) maybe you could try to use option '--tamper' (e.g. '--tamper=space2comment') and/or switch '--random-agent'
+[18:59:34] [WARNING] HTTP error codes detected during run:
+400 (Bad Request) - 2158 times, 401 (Unauthorized) - 1296 times
+
+================ POST /api/auth/registro (JSON: nome, email, senha, tipo)
+[18:59:35] [WARNING] heuristic (basic) test shows that (custom) POST parameter 'JSON nome' might not be SQL injectable
+[18:59:37] [WARNING] (custom) POST parameter 'JSON nome' does not seem to be injectable
+[18:59:37] [WARNING] heuristic (basic) test shows that (custom) POST parameter 'JSON email' might not be SQL injectable
+[18:59:40] [WARNING] (custom) POST parameter 'JSON email' does not seem to be injectable
+[18:59:40] [WARNING] heuristic (basic) test shows that (custom) POST parameter 'JSON senha' might not be SQL injectable
+[18:59:42] [WARNING] (custom) POST parameter 'JSON senha' does not seem to be injectable
+[18:59:42] [WARNING] heuristic (basic) test shows that (custom) POST parameter 'JSON tipo' might not be SQL injectable
+[18:59:45] [WARNING] (custom) POST parameter 'JSON tipo' does not seem to be injectable
+[18:59:45] [WARNING] heuristic (basic) test shows that parameter 'User-Agent' might not be SQL injectable
+[18:59:48] [WARNING] parameter 'User-Agent' does not seem to be injectable
+[18:59:48] [WARNING] heuristic (basic) test shows that parameter 'Referer' might not be SQL injectable
+[18:59:51] [WARNING] parameter 'Referer' does not seem to be injectable
+[18:59:51] [WARNING] heuristic (basic) test shows that parameter 'Host' might not be SQL injectable
+[18:59:54] [WARNING] parameter 'Host' does not seem to be injectable
+[18:59:54] [CRITICAL] all tested parameters do not appear to be injectable. If you suspect that there is some kind of protection mechanism involved (e.g. WAF) maybe you could try to use option '--tamper' (e.g. '--tamper=space2comment') and/or switch '--random-agent'
+[18:59:54] [WARNING] HTTP error codes detected during run:
+409 (Conflict) - 6111 times, 400 (Bad Request) - 4589 times
+
+================ GET /api/public/adocoes?especie&page
+[18:59:55] [WARNING] heuristic (basic) test shows that GET parameter 'especie' might not be SQL injectable
+[18:59:58] [WARNING] GET parameter 'especie' does not seem to be injectable
+[18:59:58] [WARNING] heuristic (basic) test shows that GET parameter 'page' might not be SQL injectable
+[19:00:00] [WARNING] GET parameter 'page' does not seem to be injectable
+[19:00:00] [WARNING] heuristic (basic) test shows that parameter 'User-Agent' might not be SQL injectable
+[19:00:03] [WARNING] parameter 'User-Agent' does not seem to be injectable
+[19:00:03] [WARNING] heuristic (basic) test shows that parameter 'Referer' might not be SQL injectable
+[19:00:05] [WARNING] parameter 'Referer' does not seem to be injectable
+[19:00:05] [WARNING] heuristic (basic) test shows that parameter 'Host' might not be SQL injectable
+[19:00:08] [WARNING] parameter 'Host' does not seem to be injectable
+[19:00:08] [CRITICAL] all tested parameters do not appear to be injectable. If you suspect that there is some kind of protection mechanism involved (e.g. WAF) maybe you could try to use option '--tamper' (e.g. '--tamper=space2comment') and/or switch '--random-agent'
+[19:00:08] [WARNING] HTTP error codes detected during run:
+400 (Bad Request) - 3442 times
+
+================ GET /api/public/alertas?lat&lng&raioKm
+[19:00:09] [WARNING] heuristic (basic) test shows that GET parameter 'lat' might not be SQL injectable
+[19:00:12] [WARNING] GET parameter 'lat' does not seem to be injectable
+[19:00:12] [WARNING] heuristic (basic) test shows that GET parameter 'lng' might not be SQL injectable
+[19:00:14] [WARNING] GET parameter 'lng' does not seem to be injectable
+[19:00:14] [WARNING] heuristic (basic) test shows that GET parameter 'raioKm' might not be SQL injectable
+[19:00:17] [WARNING] GET parameter 'raioKm' does not seem to be injectable
+[19:00:17] [WARNING] heuristic (basic) test shows that parameter 'User-Agent' might not be SQL injectable
+[19:00:20] [WARNING] parameter 'User-Agent' does not seem to be injectable
+[19:00:20] [WARNING] heuristic (basic) test shows that parameter 'Referer' might not be SQL injectable
+[19:00:23] [WARNING] parameter 'Referer' does not seem to be injectable
+[19:00:23] [WARNING] heuristic (basic) test shows that parameter 'Host' might not be SQL injectable
+[19:00:26] [WARNING] parameter 'Host' does not seem to be injectable
+[19:00:26] [CRITICAL] all tested parameters do not appear to be injectable. If you suspect that there is some kind of protection mechanism involved (e.g. WAF) maybe you could try to use option '--tamper' (e.g. '--tamper=space2comment') and/or switch '--random-agent'
+[19:00:26] [WARNING] HTTP error codes detected during run:
+400 (Bad Request) - 5169 times
+
+================ GET /api/public/coleiras/:token (rota)
+[19:00:27] [WARNING] heuristic (basic) test shows that URI parameter '#1*' might not be SQL injectable
+[19:00:29] [WARNING] URI parameter '#1*' does not seem to be injectable
+[19:00:29] [CRITICAL] all tested parameters do not appear to be injectable. If you suspect that there is some kind of protection mechanism involved (e.g. WAF) maybe you could try to use option '--tamper' (e.g. '--tamper=space2comment') and/or switch '--random-agent'
+[19:00:29] [WARNING] HTTP error codes detected during run:
+404 (Not Found) - 1727 times
+
+================ POST /api/public/coleiras/:token/leituras (JSON: lat, lng, mensagem, contato)
+[19:00:31] [WARNING] target URL content is not stable (i.e. content differs). sqlmap will base the page comparison on a sequence matcher. If no dynamic nor injectable parameters are detected, or in case of junk results, refer to user's manual paragraph 'Page comparison'
+[19:00:31] [CRITICAL] target URL content appears to be heavily dynamic. sqlmap is going to retry the request(s)
+[19:00:31] [WARNING] target URL content appears to be too dynamic. Switching to '--text-only' 
+[19:00:34] [WARNING] (custom) POST parameter 'JSON lat' does not seem to be injectable
+[19:00:36] [WARNING] (custom) POST parameter 'JSON lng' does not seem to be injectable
+[19:00:36] [INFO] (custom) POST parameter 'JSON mensagem' appears to be dynamic
+[19:00:42] [WARNING] (custom) POST parameter 'JSON mensagem' does not seem to be injectable
+[19:00:42] [INFO] (custom) POST parameter 'JSON contato' appears to be dynamic
+[19:00:47] [WARNING] (custom) POST parameter 'JSON contato' does not seem to be injectable
+[19:00:47] [INFO] parameter 'User-Agent' appears to be dynamic
+[19:00:53] [WARNING] parameter 'User-Agent' does not seem to be injectable
+[19:00:53] [INFO] parameter 'Referer' appears to be dynamic
+[19:00:59] [WARNING] parameter 'Referer' does not seem to be injectable
+[19:00:59] [INFO] parameter 'Host' appears to be dynamic
+[19:01:03] [WARNING] parameter 'Host' does not seem to be injectable
+[19:01:03] [CRITICAL] all tested parameters do not appear to be injectable. If you suspect that there is some kind of protection mechanism involved (e.g. WAF) maybe you could try to use option '--tamper' (e.g. '--tamper=space2comment') and/or switch '--random-agent'
+[19:01:03] [WARNING] HTTP error codes detected during run:
+400 (Bad Request) - 3891 times
+
+================ GET /api/pets?page (logado + cookie)
+[19:01:05] [WARNING] heuristic (basic) test shows that GET parameter 'page' might not be SQL injectable
+[19:01:10] [WARNING] GET parameter 'page' does not seem to be injectable
+[19:01:10] [INFO] Cookie parameter 'petship_sessao' appears to be dynamic
+[19:01:10] [WARNING] heuristic (basic) test shows that Cookie parameter 'petship_sessao' might not be SQL injectable
+[19:01:13] [WARNING] Cookie parameter 'petship_sessao' does not seem to be injectable
+[19:01:13] [WARNING] heuristic (basic) test shows that parameter 'User-Agent' might not be SQL injectable
+[19:01:17] [WARNING] parameter 'User-Agent' does not seem to be injectable
+[19:01:17] [WARNING] heuristic (basic) test shows that parameter 'Referer' might not be SQL injectable
+[19:01:23] [WARNING] parameter 'Referer' does not seem to be injectable
+[19:01:23] [WARNING] heuristic (basic) test shows that parameter 'Host' might not be SQL injectable
+[19:01:27] [WARNING] parameter 'Host' does not seem to be injectable
+[19:01:27] [CRITICAL] all tested parameters do not appear to be injectable. If you suspect that there is some kind of protection mechanism involved (e.g. WAF) maybe you could try to use option '--tamper' (e.g. '--tamper=space2comment') and/or switch '--random-agent'
+[19:01:27] [WARNING] HTTP error codes detected during run:
+400 (Bad Request) - 1715 times, 401 (Unauthorized) - 1727 times
+
+================ GET /api/pets/:id (rota, logado)
+[19:01:28] [WARNING] heuristic (basic) test shows that URI parameter '#1*' might not be SQL injectable
+[19:01:32] [WARNING] URI parameter '#1*' does not seem to be injectable
+[19:01:32] [CRITICAL] all tested parameters do not appear to be injectable. If you suspect that there is some kind of protection mechanism involved (e.g. WAF) maybe you could try to use option '--tamper' (e.g. '--tamper=space2comment') and/or switch '--random-agent'
+[19:01:32] [WARNING] HTTP error codes detected during run:
+404 (Not Found) - 1727 times
+
+================ POST /api/pets (JSON: nome, especie, porte, descricao, logado)
+[19:01:33] [WARNING] target URL content is not stable (i.e. content differs). sqlmap will base the page comparison on a sequence matcher. If no dynamic nor injectable parameters are detected, or in case of junk results, refer to user's manual paragraph 'Page comparison'
+[19:01:33] [CRITICAL] target URL content appears to be heavily dynamic. sqlmap is going to retry the request(s)
+[19:01:33] [WARNING] target URL content appears to be too dynamic. Switching to '--text-only' 
+[19:01:33] [INFO] (custom) POST parameter 'JSON nome' appears to be dynamic
+[19:01:38] [WARNING] (custom) POST parameter 'JSON nome' does not seem to be injectable
+[19:01:41] [WARNING] (custom) POST parameter 'JSON especie' does not seem to be injectable
+[19:01:44] [WARNING] (custom) POST parameter 'JSON porte' does not seem to be injectable
+[19:01:44] [INFO] (custom) POST parameter 'JSON descricao' appears to be dynamic
+[19:01:51] [WARNING] (custom) POST parameter 'JSON descricao' does not seem to be injectable
+[19:01:51] [INFO] Cookie parameter 'petship_sessao' appears to be dynamic
+[19:01:53] [WARNING] Cookie parameter 'petship_sessao' does not seem to be injectable
+[19:01:53] [INFO] parameter 'User-Agent' appears to be dynamic
+[19:01:59] [WARNING] parameter 'User-Agent' does not seem to be injectable
+[19:01:59] [INFO] parameter 'Referer' appears to be dynamic
+[19:02:05] [WARNING] parameter 'Referer' does not seem to be injectable
+[19:02:05] [INFO] parameter 'Host' appears to be dynamic
+[19:02:11] [WARNING] parameter 'Host' does not seem to be injectable
+[19:02:11] [CRITICAL] all tested parameters do not appear to be injectable. If you suspect that there is some kind of protection mechanism involved (e.g. WAF) maybe you could try to use option '--tamper' (e.g. '--tamper=space2comment') and/or switch '--random-agent'
+[19:02:11] [WARNING] HTTP error codes detected during run:
+400 (Bad Request) - 4407 times, 401 (Unauthorized) - 1726 times
+
+================ PUT /api/pets/:id (JSON, logado)
+[19:02:13] [WARNING] heuristic (basic) test shows that PUT parameter 'JSON nome' might not be SQL injectable
+[19:02:18] [WARNING] PUT parameter 'JSON nome' does not seem to be injectable
+[19:02:18] [WARNING] heuristic (basic) test shows that PUT parameter 'JSON especie' might not be SQL injectable
+[19:02:21] [WARNING] PUT parameter 'JSON especie' does not seem to be injectable
+[19:02:21] [WARNING] heuristic (basic) test shows that PUT parameter 'JSON porte' might not be SQL injectable
+[19:02:25] [WARNING] PUT parameter 'JSON porte' does not seem to be injectable
+[19:02:25] [WARNING] heuristic (basic) test shows that PUT parameter 'JSON descricao' might not be SQL injectable
+[19:02:32] [WARNING] PUT parameter 'JSON descricao' does not seem to be injectable
+[19:02:32] [INFO] PUT parameter 'petship_sessao' appears to be dynamic
+[19:02:32] [WARNING] heuristic (basic) test shows that PUT parameter 'petship_sessao' might not be SQL injectable
+[19:02:35] [WARNING] PUT parameter 'petship_sessao' does not seem to be injectable
+[19:02:35] [WARNING] heuristic (basic) test shows that PUT parameter 'User-Agent' might not be SQL injectable
+[19:02:39] [WARNING] PUT parameter 'User-Agent' does not seem to be injectable
+[19:02:39] [WARNING] heuristic (basic) test shows that PUT parameter 'Referer' might not be SQL injectable
+[19:02:43] [WARNING] PUT parameter 'Referer' does not seem to be injectable
+[19:02:43] [WARNING] heuristic (basic) test shows that PUT parameter 'Host' might not be SQL injectable
+[19:02:47] [WARNING] PUT parameter 'Host' does not seem to be injectable
+[19:02:47] [CRITICAL] all tested parameters do not appear to be injectable. If you suspect that there is some kind of protection mechanism involved (e.g. WAF) maybe you could try to use option '--tamper' (e.g. '--tamper=space2comment') and/or switch '--random-agent'
+[19:02:47] [WARNING] HTTP error codes detected during run:
+400 (Bad Request) - 4409 times, 401 (Unauthorized) - 1727 times
+
+================ POST /api/pets/:id/alertas (JSON: descricao, lat, lng, logado)
+[19:02:48] [WARNING] heuristic (basic) test shows that (custom) POST parameter 'JSON descricao' might not be SQL injectable
+[19:02:59] [WARNING] (custom) POST parameter 'JSON descricao' does not seem to be injectable
+[19:02:59] [WARNING] heuristic (basic) test shows that (custom) POST parameter 'JSON lat' might not be SQL injectable
+[19:03:03] [WARNING] (custom) POST parameter 'JSON lat' does not seem to be injectable
+[19:03:03] [WARNING] heuristic (basic) test shows that (custom) POST parameter 'JSON lng' might not be SQL injectable
+[19:03:07] [WARNING] (custom) POST parameter 'JSON lng' does not seem to be injectable
+[19:03:07] [INFO] Cookie parameter 'petship_sessao' appears to be dynamic
+[19:03:07] [WARNING] heuristic (basic) test shows that Cookie parameter 'petship_sessao' might not be SQL injectable
+[19:03:09] [WARNING] Cookie parameter 'petship_sessao' does not seem to be injectable
+[19:03:09] [WARNING] heuristic (basic) test shows that parameter 'User-Agent' might not be SQL injectable
+[19:03:19] [WARNING] parameter 'User-Agent' does not seem to be injectable
+[19:03:19] [WARNING] heuristic (basic) test shows that parameter 'Referer' might not be SQL injectable
+[19:03:28] [WARNING] parameter 'Referer' does not seem to be injectable
+[19:03:28] [WARNING] heuristic (basic) test shows that parameter 'Host' might not be SQL injectable
+[19:03:38] [WARNING] parameter 'Host' does not seem to be injectable
+[19:03:38] [CRITICAL] all tested parameters do not appear to be injectable. If you suspect that there is some kind of protection mechanism involved (e.g. WAF) maybe you could try to use option '--tamper' (e.g. '--tamper=space2comment') and/or switch '--random-agent'
+[19:03:38] [WARNING] HTTP error codes detected during run:
+409 (Conflict) - 5627 times, 400 (Bad Request) - 3454 times, 401 (Unauthorized) - 1727 times

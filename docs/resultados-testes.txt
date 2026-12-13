@@ -1,0 +1,264 @@
+PETSHIP PWA · RESULTADOS DOS TESTES (09/12/2026 18:31)
+
+== Backend: unitários + segurança (node --test, PostgreSQL real) ==
+▶ A01 · rotas privadas exigem sessão
+  ✔ GET /api/auth/me → 401 (3.342621ms)
+  ✔ GET /api/pets → 401 (2.843354ms)
+  ✔ POST /api/pets → 401 (2.474888ms)
+  ✔ GET /api/pets/:id → 401 (1.987176ms)
+  ✔ PUT /api/pets/:id → 401 (2.257249ms)
+  ✔ DELETE /api/pets/:id → 401 (3.79661ms)
+  ✔ POST /api/pets/:id/coleiras → 401 (2.63563ms)
+  ✔ GET /api/pets/:id/coleira/qr.png → 401 (2.182027ms)
+  ✔ GET /api/pets/:id/leituras → 401 (1.881418ms)
+  ✔ POST /api/pets/:id/alertas → 401 (1.944418ms)
+  ✔ PATCH /api/alertas/:id → 401 (1.892433ms)
+  ✔ POST /api/adocoes/:id/solicitacoes → 401 (3.821281ms)
+  ✔ POST /api/push/inscricoes → 401 (1.872314ms)
+  ✔ cookie forjado ou de formato estranho → 401 (8.452746ms)
+✔ A01 · rotas privadas exigem sessão (257.952388ms)
+▶ A01 · IDOR: Bruno não alcança nada do pet da Ana
+  ✔ ler, editar, apagar, gerar coleira, baixar QR, ver leituras, criar alerta → 404 (35.063596ms)
+  ✔ o pet da Ana continua intacto (12.269749ms)
+  ✔ pet inexistente e pet de outra pessoa dão a mesma resposta (não revela IDs) (6.377146ms)
+  ✔ a listagem só traz os pets da própria conta (3.504564ms)
+✔ A01 · IDOR: Bruno não alcança nada do pet da Ana (57.506227ms)
+▶ A01 · mass assignment e regras de papel
+  ✔ não dá para escolher o responsável ao cadastrar (2.990983ms)
+  ✔ não dá para virar "admin" ou escolher o próprio id no cadastro (5.108242ms)
+  ✔ tutor não coloca animal para adoção (só ONG) (3.059381ms)
+  ✔ ONG não solicita adoção do próprio animal; pedido repetido dá 409 (15.751063ms)
+  ✔ não dá para pedir adoção de um pet que não está na vitrine (2.996003ms)
+  ✔ só a ONG vê os dados de contato dos adotantes (10.962673ms)
+✔ A01 · mass assignment e regras de papel (41.160388ms)
+▶ A01 · path traversal nas fotos
+  ✔ /api/fotos/..%2F..%2Fpackage.json → 404 sem conteúdo do servidor (1.845202ms)
+  ✔ /api/fotos/..%2f..%2f..%2fetc%2fpasswd → 404 sem conteúdo do servidor (1.367771ms)
+  ✔ /api/fotos/%2e%2e%2fpackage.json → 404 sem conteúdo do servidor (1.597569ms)
+  ✔ /api/fotos/....%2F%2Fpackage.json → 404 sem conteúdo do servidor (1.217489ms)
+  ✔ /api/fotos/foto.png%00.jpg → 404 sem conteúdo do servidor (1.269468ms)
+  ✔ /api/fotos/7a2a5c8e-1f7e-4c1b-9a51-1c7f0b2d9e10.png → 404 sem conteúdo do servidor (1.378954ms)
+✔ A01 · path traversal nas fotos (8.931796ms)
+▶ A02 · senha e sessão armazenadas com segurança
+  ✔ senha guardada como hash argon2id, nunca em texto (99.368299ms)
+  ✔ banco guarda só o SHA-256 do token; o valor do cookie não aparece na tabela (54.321581ms)
+  ✔ cookie HttpOnly, SameSite=Strict, Path=/ e com validade (38.823484ms)
+  ✔ em produção (HTTPS) o cookie é Secure e usa o prefixo __Host- (52.587205ms)
+  ✔ respostas de autenticação e do painel não ficam em cache (43.897192ms)
+✔ A02 · senha e sessão armazenadas com segurança (333.942287ms)
+▶ A07 · login
+  ✔ e-mail inexistente e senha errada: mesmo status e mesma mensagem (sem enumeração) (126.681607ms)
+  ✔ e-mail não diferencia maiúsculas (60.980984ms)
+  ✔ logout revoga a sessão no servidor (cookie antigo para de funcionar) (30.899205ms)
+  ✔ novo login no mesmo navegador encerra a sessão anterior (fixação de sessão) (70.876471ms)
+  ✔ sessão expirada não vale (43.762599ms)
+  ✔ senha fraca ou gigante é recusada no cadastro (3.648332ms)
+  ✔ e-mail repetido → 409 (33.286296ms)
+✔ A07 · login (370.746227ms)
+▶ A07 · força bruta
+  ✔ após 3 falhas de login o IP recebe 429 (limite reduzido para o teste) (134.064141ms)
+  ✔ cadastros em massa do mesmo IP → 429 (98.14982ms)
+✔ A07 · força bruta (232.479687ms)
+▶ A03 · SQL injection
+  ✔ payloads no e-mail e na senha do login não autenticam nem quebram a API (205.383127ms)
+  ✔ payloads nos parâmetros de rota e na query string → 4xx, nunca 500 (53.65228ms)
+  ✔ payload SQL salvo como texto é devolvido igual, sem efeito no banco (30.954676ms)
+  ✔ JSON com tipos inesperados (objeto, array, número) no lugar de texto → 400 (6.469762ms)
+✔ A03 · SQL injection (424.794423ms)
+▶ A03 · XSS
+  ✔ a API devolve o texto como dado JSON, nunca como HTML (15.59984ms)
+  ✔ mensagem de quem encontrou o pet com script é guardada como texto (10.749174ms)
+  ✔ caracteres de controle (quebra de cabeçalho, byte nulo) são recusados em campos de uma linha (6.295306ms)
+✔ A03 · XSS (32.972957ms)
+▶ A04 · página pública do QR
+  ✔ mostra só o pet: nada de e-mail, nome ou id do tutor (4.312704ms)
+  ✔ token é UUID v4 aleatório (122 bits): não dá para adivinhar o QR de outro pet (0.239749ms)
+  ✔ token inexistente, mal formado e de coleira desativada: mesma resposta (14.628927ms)
+  ✔ localização de quem leu o QR é guardada arredondada (~110 m) (13.121137ms)
+  ✔ o tutor é notificado, mas a notificação não leva dados de quem encontrou (3.576736ms)
+  ✔ alertas públicos não trazem tutor nem token da coleira (7.589285ms)
+  ✔ limites contra consultas caras: raio máximo 20 km e página máxima 1000 (3.218896ms)
+✔ A04 · página pública do QR (170.329802ms)
+▶ A05 · cabeçalhos e configuração
+  ✔ cabeçalhos de segurança em todas as respostas da API (2.803238ms)
+  ✔ rota desconhecida → 404 em JSON (5.336041ms)
+  ✔ erros não vazam stack trace, SQL ou caminhos do servidor (2.418093ms)
+  ✔ erro inesperado vira 500 genérico e é registrado no log (sem detalhes para o cliente) (52.478265ms)
+  ✔ health check responde sem expor versões (9.327998ms)
+✔ A05 · cabeçalhos e configuração (72.789393ms)
+▶ Upload de foto
+  ✔ PNG real é aceito, salvo com nome aleatório e servido com cabeçalhos seguros (24.073311ms)
+  ✔ arquivo com extensão e Content-Type de imagem, mas conteúdo HTML/SVG/script → 400 (19.278184ms)
+  ✔ foto acima de 5 MB → 413 e nada é salvo (40.781437ms)
+  ✔ campo de arquivo com outro nome ou dois arquivos → 400 (7.089647ms)
+✔ Upload de foto (209.902202ms)
+▶ A10 · SSRF pela inscrição de Web Push
+  ✔ endpoints internos ou de terceiros são recusados (15.258264ms)
+  ✔ endpoint do FCM (Chrome/Android) é aceito (3.461987ms)
+✔ A10 · SSRF pela inscrição de Web Push (19.009361ms)
+▶ CSRF
+  ✔ escrita vinda de outro site é recusada (Origin) (2.124127ms)
+  ✔ escrita com Sec-Fetch-Site: cross-site é recusada (1.59573ms)
+  ✔ formulário HTML de outro site (text/plain) não passa (1.709803ms)
+  ✔ o próprio front (mesma origem) consegue escrever (3.585073ms)
+  ✔ leitura (GET) de outra origem não é bloqueada, mas o cookie SameSite=Strict não vai junto no navegador (2.348926ms)
+✔ CSRF (11.907569ms)
+▶ Limites (negação de serviço)
+  ✔ JSON acima de 10 KB → 413 (2.584341ms)
+  ✔ JSON inválido → 400 (2.316034ms)
+  ✔ "Encontrei este pet" repetido pelo mesmo IP → 429 (evita spam de notificações) (65.571511ms)
+  ✔ limite geral por IP em toda a API → 429 (21.36596ms)
+✔ Limites (negação de serviço) (92.113378ms)
+▶ auth
+  ✔ o repositório recebe só o hash do token, nunca o token (2.246192ms)
+  ✔ e-mail inexistente também verifica uma senha (tempo de resposta igual) e dá a mesma mensagem (0.433959ms)
+  ✔ sair revoga a sessão (0.272931ms)
+  ✔ e-mail repetido dá conflito (0.418561ms)
+✔ auth (3.988103ms)
+▶ acesso por objeto (IDOR)
+  ✔ outra pessoa recebe 404 ao acessar o pet, a coleira, o QR e as leituras (0.651375ms)
+  ✔ gerar outra coleira desativa o QR antigo (0.308951ms)
+  ✔ a leitura é registrada mesmo se o push falhar (5.78606ms)
+✔ acesso por objeto (IDOR) (7.03715ms)
+▶ usuário
+  ✔ normaliza e-mail e aceita tipo tutor por padrão (1.12274ms)
+  ✔ recusa campos extras (mass assignment), tipo inventado e senha curta (0.481655ms)
+✔ usuário (2.123907ms)
+▶ pet
+  ✔ só ONG coloca animal para adoção (0.2477ms)
+  ✔ responsável nunca vem do corpo (0.0727ms)
+  ✔ recusa caracteres de controle e tipos errados (0.185274ms)
+  ✔ guarda HTML como texto puro (o escape é feito na saída, pelo Angular) (0.066328ms)
+  ✔ visão pública não expõe responsável nem nome do arquivo (0.142161ms)
+✔ pet (0.965493ms)
+▶ localização
+  ✔ arredonda para 3 casas (~110 m) (0.247642ms)
+  ✔ exige o par e o intervalo válido (0.250393ms)
+  ✔ limita raio e paginação (evita consultas caras) (1.527379ms)
+✔ localização (2.191069ms)
+▶ push (SSRF)
+  ✔ aceita os serviços de push dos navegadores (0.416546ms)
+  ✔ recusa endereços internos, http, portas e hosts parecidos (0.174668ms)
+✔ push (SSRF) (0.658764ms)
+▶ foto
+  ✔ identifica o tipo pelos bytes, não pela extensão (0.219352ms)
+  ✔ recusa SVG, HTML e executáveis disfarçados (0.092673ms)
+✔ foto (0.388062ms)
+ℹ tests 99
+ℹ suites 22
+ℹ pass 99
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3277.59433
+
+== npm audit (backend / frontend) ==
+found 0 vulnerabilities
+found 0 vulnerabilities
+
+== E2E no navegador (Playwright + Chromium, build de produção com Service Worker) ==
+PWA
+  ✔ index.html com CSP (script-src 'self', frame-ancestors 'none')
+  ✔ manifest com nome, start_url, display standalone e ícone 512 maskable
+  ✔ Service Worker (ngsw) registrado e ativo
+Conta e sessão
+  ✔ cookie de sessão HttpOnly + SameSite=Strict
+  ✔ JavaScript da página não lê o cookie (document.cookie vazio)
+  ✔ estado vazio do painel aparece
+Cadastro do pet com foto
+  ✔ XSS no nome aparece como texto, não como HTML
+  ✔ nenhuma <img src='x'> foi injetada no DOM
+Coleira QR e alerta
+  ✔ QR exibido a partir de blob: (permitido pela CSP)
+  ✔ link público no formato /p/<uuid v4>
+  ✔ cache do Service Worker não guarda dados privados (/api/pets, /api/auth)
+Página pública do QR (sem login)
+  ✔ selo PERDIDO e descrição do alerta visíveis
+  ✔ página pública não mostra e-mail nem nome do tutor
+  ✔ leitura enviada com localização
+Offline
+  ✔ sem internet, a página do pet abre pelo cache do Service Worker
+  ✔ banner de offline aparece
+Tutor recebe a leitura
+  ✔ leitura com mensagem e contato aparece no painel
+  ✔ localização guardada arredondada (-19.748, não -19.748312)
+Sessão e redirecionamento
+  ✔ depois de sair, o painel redireciona para /entrar
+  ✔ ?voltar=//outro-site não redireciona para fora (open redirect)
+Navegador
+  ✔ nenhuma violação de CSP no console
+  ✔ nenhum alert() de XSS foi disparado
+
+22/22 verificações passaram
+
+== SQL injection: bateria própria ==
+▶ SQL injection · login e cadastro
+  ✔ login (bypass de login) nunca autentica (231.248988ms)
+  ✔ login (UNION) nunca autentica (101.545373ms)
+  ✔ login (stacked queries) nunca autentica (100.218193ms)
+  ✔ login (time-based) nunca autentica (119.105317ms)
+  ✔ login (error-based) nunca autentica (95.562403ms)
+  ✔ login (out-of-band) nunca autentica (58.14451ms)
+  ✔ login (codificação e aspas) nunca autentica (190.366265ms)
+  ✔ cadastro com payload no nome guarda o texto exato e não altera outras contas (692.554839ms)
+✔ SQL injection · login e cadastro (1845.804333ms)
+▶ SQL injection · parâmetros de rota e query string
+  ✔ bypass de login: 18 entradas × 6 payloads → só 4xx (162.054554ms)
+  ✔ UNION: 18 entradas × 3 payloads → só 4xx (109.772168ms)
+  ✔ stacked queries: 18 entradas × 3 payloads → só 4xx (114.995358ms)
+  ✔ time-based: 18 entradas × 4 payloads → só 4xx (114.082371ms)
+  ✔ error-based: 18 entradas × 3 payloads → só 4xx (96.271286ms)
+  ✔ out-of-band: 18 entradas × 2 payloads → só 4xx (70.1988ms)
+  ✔ codificação e aspas: 18 entradas × 5 payloads → só 4xx (171.453953ms)
+✔ SQL injection · parâmetros de rota e query string (839.408036ms)
+▶ SQL injection · campos de texto gravados (segunda ordem)
+  ✔ payloads em todos os campos gravados voltam idênticos e não quebram as listagens (793.635891ms)
+✔ SQL injection · campos de texto gravados (segunda ordem) (793.821984ms)
+▶ SQL injection · cabeçalhos e cookie
+  ✔ payloads no cookie de sessão e no X-Forwarded-For não causam erro nem autenticam (39.26976ms)
+✔ SQL injection · cabeçalhos e cookie (39.432439ms)
+▶ SQL injection · blind (verdadeiro × falso)
+  ✔ condições verdadeira e falsa produzem exatamente a mesma resposta (49.905527ms)
+✔ SQL injection · blind (verdadeiro × falso) (50.104883ms)
+  775 requisições maliciosas enviadas
+▶ SQL injection · integridade final
+  ✔ nenhuma tabela apagada, nenhum papel alterado, alerta e coleira originais intactos (26.496941ms)
+✔ SQL injection · integridade final (26.645169ms)
+ℹ tests 19
+ℹ suites 6
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3750.329561
+
+== SQL injection: análise do log do PostgreSQL durante o sqlmap ==
+Comandos SQL executados no log:      148773
+Blocos de parâmetros ($1, $2...):    148773
+Erros de sintaxe SQL no PostgreSQL:  0
+
+payload                        no texto do SQL    como parâmetro
+pg_sleep                                     0              1532
+UNION SELECT                                 0               674
+UNION ALL SELECT                             0                 0
+DROP TABLE pets                              0                 0
+OR '1'='1                                    0                 0
+OR 1=1                                       0                 0
+COPY (SELECT                                 0                 0
+pg_read_file                                 0                 0
+1=CAST(                                      0                 0
+SET tipo='ong'                               0                 0
+INSERT INTO usuarios(nome)                   0                 0
+CHR(                                         0              1351
+GENERATE_SERIES                              0              1615
+CASE WHEN                                    0              2473
+MD5(                                         0                 0
+CURRENT_SCHEMA                               0                 0
+
+Exemplo real do log (payload time-based gravado num campo):
+  SQL:        execute <unnamed>: INSERT INTO leituras (coleira_id, lat, lng, mensagem, contato) VALUES ($1, $2, $3, $4, $5) RETURNIN...
+  Parâmetro:  parameters: $1 = '2384f0e9-30f8-4917-bd17-a74640b2d700', $2 = '-19.75', $3 = '-47.93', $4 = 'achei);SELECT PG_SLEEP(5)...
+
+RESULTADO: OK — nenhum payload entrou no texto do SQL; todos foram tratados como dados.

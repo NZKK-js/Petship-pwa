@@ -1,0 +1,67 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><style>body{margin:0;background:#f8faf9;font-family:system-ui,Segoe UI,Roboto,sans-serif;color:#1f2937}
+section{width:1180px;margin:24px auto;background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:24px 28px;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+h2{margin:0;color:#115e59}.sub{margin:4px 0 16px;color:#4b5563}
+pre{background:#111827;color:#d1fae5;padding:18px;border-radius:10px;font:13px/1.45 ui-monospace,Consolas,monospace;white-space:pre-wrap;margin:0}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid #e5e7eb;padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f0fdfa;color:#134e4a}td.n{text-align:right;font-variant-numeric:tabular-nums}td.ok{color:#166534;font-weight:700}td.ruim{color:#b91c1c;font-weight:700}
+tr.total td{font-weight:700;background:#f8faf9}code{font-size:13px}</style><body><section><h2>1 · Bateria própria de SQL injection (node --test)</h2><p class="sub">775 requisições maliciosas em 7 categorias contra login, cadastro, 18 entradas de rota/query, campos gravados, cookie e pares verdadeiro/falso.</p><pre>▶ SQL injection · login e cadastro
+  ✔ login (bypass de login) nunca autentica (231.248988ms)
+  ✔ login (UNION) nunca autentica (101.545373ms)
+  ✔ login (stacked queries) nunca autentica (100.218193ms)
+  ✔ login (time-based) nunca autentica (119.105317ms)
+  ✔ login (error-based) nunca autentica (95.562403ms)
+  ✔ login (out-of-band) nunca autentica (58.14451ms)
+  ✔ login (codificação e aspas) nunca autentica (190.366265ms)
+  ✔ cadastro com payload no nome guarda o texto exato e não altera outras contas (692.554839ms)
+✔ SQL injection · login e cadastro (1845.804333ms)
+▶ SQL injection · parâmetros de rota e query string
+  ✔ bypass de login: 18 entradas × 6 payloads → só 4xx (162.054554ms)
+  ✔ UNION: 18 entradas × 3 payloads → só 4xx (109.772168ms)
+  ✔ stacked queries: 18 entradas × 3 payloads → só 4xx (114.995358ms)
+  ✔ time-based: 18 entradas × 4 payloads → só 4xx (114.082371ms)
+  ✔ error-based: 18 entradas × 3 payloads → só 4xx (96.271286ms)
+  ✔ out-of-band: 18 entradas × 2 payloads → só 4xx (70.1988ms)
+  ✔ codificação e aspas: 18 entradas × 5 payloads → só 4xx (171.453953ms)
+✔ SQL injection · parâmetros de rota e query string (839.408036ms)
+▶ SQL injection · campos de texto gravados (segunda ordem)
+  ✔ payloads em todos os campos gravados voltam idênticos e não quebram as listagens (793.635891ms)
+✔ SQL injection · campos de texto gravados (segunda ordem) (793.821984ms)
+▶ SQL injection · cabeçalhos e cookie
+  ✔ payloads no cookie de sessão e no X-Forwarded-For não causam erro nem autenticam (39.26976ms)
+✔ SQL injection · cabeçalhos e cookie (39.432439ms)
+▶ SQL injection · blind (verdadeiro × falso)
+  ✔ condições verdadeira e falsa produzem exatamente a mesma resposta (49.905527ms)
+✔ SQL injection · blind (verdadeiro × falso) (50.104883ms)
+  775 requisições maliciosas enviadas
+▶ SQL injection · integridade final
+  ✔ nenhuma tabela apagada, nenhum papel alterado, alerta e coleira originais intactos (26.496941ms)
+✔ SQL injection · integridade final (26.645169ms)
+
+ℹ tests 19 · pass 19 · fail 0</pre></section><section><h2>2 · sqlmap 1.10.12 · --level=5 --risk=3 --technique=BEUST --dbms=PostgreSQL</h2><p class="sub">Ferramenta de mercado para detectar e explorar SQL injection: boolean, error, UNION, stacked e time-based. Nenhum endpoint vulnerável.</p><table><tr><th>Endpoint</th><th>Parâmetros testados</th><th>Respostas 4xx</th><th>Resultado</th></tr><tr><td><code>POST /api/auth/login (JSON: email, senha)</code></td><td>email, senha, User-Agent, Referer, Host</td><td class="n">3.454</td><td class="ok">não injetável</td></tr><tr><td><code>POST /api/auth/registro (JSON: nome, email, senha, tipo)</code></td><td>nome, email, senha, tipo, User-Agent, Referer, Host</td><td class="n">10.700</td><td class="ok">não injetável</td></tr><tr><td><code>GET /api/public/adocoes?especie&amp;page</code></td><td>especie, page, User-Agent, Referer, Host</td><td class="n">3.442</td><td class="ok">não injetável</td></tr><tr><td><code>GET /api/public/alertas?lat&amp;lng&amp;raioKm</code></td><td>lat, lng, raioKm, User-Agent, Referer, Host</td><td class="n">5.169</td><td class="ok">não injetável</td></tr><tr><td><code>GET /api/public/coleiras/:token (rota)</code></td><td>:param</td><td class="n">1.727</td><td class="ok">não injetável</td></tr><tr><td><code>POST /api/public/coleiras/:token/leituras (JSON: lat, lng, mensagem, contato)</code></td><td>lat, lng, mensagem, contato, User-Agent, Referer, Host</td><td class="n">3.891</td><td class="ok">não injetável</td></tr><tr><td><code>GET /api/pets?page (logado + cookie)</code></td><td>page, petship_sessao, User-Agent, Referer, Host</td><td class="n">3.442</td><td class="ok">não injetável</td></tr><tr><td><code>GET /api/pets/:id (rota, logado)</code></td><td>:param</td><td class="n">1.727</td><td class="ok">não injetável</td></tr><tr><td><code>POST /api/pets (JSON: nome, especie, porte, descricao, logado)</code></td><td>nome, especie, porte, descricao, petship_sessao, User-Agent, Referer, Host</td><td class="n">6.133</td><td class="ok">não injetável</td></tr><tr><td><code>PUT /api/pets/:id (JSON, logado)</code></td><td>nome, especie, porte, descricao, petship_sessao, User-Agent, Referer, Host</td><td class="n">6.136</td><td class="ok">não injetável</td></tr><tr><td><code>POST /api/pets/:id/alertas (JSON: descricao, lat, lng, logado)</code></td><td>descricao, lat, lng, petship_sessao, User-Agent, Referer, Host</td><td class="n">10.808</td><td class="ok">não injetável</td></tr><tr class="total"><td>11 endpoints</td><td>60 parâmetros (inclui cookie, User-Agent, Referer, Host)</td><td class="n">56.629</td><td class="ok">0 vulneráveis</td></tr></table></section><section><h2>3 · Log do PostgreSQL durante o sqlmap (log_statement = all)</h2><p class="sub">Prova de que os payloads chegaram ao banco só como PARÂMETROS ($1, $2…), nunca como parte do comando SQL.</p><pre>Comandos SQL executados no log:      148773
+Blocos de parâmetros ($1, $2...):    148773
+Erros de sintaxe SQL no PostgreSQL:  0
+
+payload                        no texto do SQL    como parâmetro
+pg_sleep                                     0              1532
+UNION SELECT                                 0               674
+UNION ALL SELECT                             0                 0
+DROP TABLE pets                              0                 0
+OR &#x27;1&#x27;=&#x27;1                                    0                 0
+OR 1=1                                       0                 0
+COPY (SELECT                                 0                 0
+pg_read_file                                 0                 0
+1=CAST(                                      0                 0
+SET tipo=&#x27;ong&#x27;                               0                 0
+INSERT INTO usuarios(nome)                   0                 0
+CHR(                                         0              1351
+GENERATE_SERIES                              0              1615
+CASE WHEN                                    0              2473
+MD5(                                         0                 0
+CURRENT_SCHEMA                               0                 0
+
+Exemplo real do log (payload time-based gravado num campo):
+  SQL:        execute &lt;unnamed&gt;: INSERT INTO leituras (coleira_id, lat, lng, mensagem, contato) VALUES ($1, $2, $3, $4, $5) RETURNIN...
+  Parâmetro:  parameters: $1 = &#x27;2384f0e9-30f8-4917-bd17-a74640b2d700&#x27;, $2 = &#x27;-19.75&#x27;, $3 = &#x27;-47.93&#x27;, $4 = &#x27;achei);SELECT PG_SLEEP(5)...
+
+RESULTADO: OK — nenhum payload entrou no texto do SQL; todos foram tratados como dados.
+</pre></section></body></html>

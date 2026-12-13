@@ -1,0 +1,30 @@
+### Requisições de exemplo para a extensão REST Client (clique em "Send Request").
+### Antes: docker compose up --build  e  node e2e/popular-demo.mjs
+@base = http://localhost:4200
+
+### Saúde
+GET {{base}}/health
+
+### Login (o cookie de sessão fica salvo para as próximas)
+POST {{base}}/api/auth/login
+Content-Type: application/json
+
+{ "email": "ana@petship.dev", "senha": "petship-demo-2026" }
+
+### Meus pets
+GET {{base}}/api/pets
+
+### Vitrine de adoção (pública)
+GET {{base}}/api/public/adocoes?especie=cao
+
+### Alertas perto de Uberaba (público)
+GET {{base}}/api/public/alertas?lat=-19.748&lng=-47.932&raioKm=5
+
+### Tentativa de SQL injection: deve dar 401 "E-mail ou senha inválidos."
+POST {{base}}/api/auth/login
+Content-Type: application/json
+
+{ "email": "ana@petship.dev", "senha": "' OR '1'='1' --" }
+
+### Sair
+POST {{base}}/api/auth/logout

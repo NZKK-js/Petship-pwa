@@ -1,0 +1,3082 @@
+{
+ "desktop": {
+  "01 Início": [
+   {
+    "x": 982,
+    "y": 12,
+    "w": 87,
+    "h": 40,
+    "destino": "09a Perdidos perto - antes da busca",
+    "global": true
+   },
+   {
+    "x": 1072,
+    "y": 12,
+    "w": 78,
+    "h": 40,
+    "destino": "10a Adoção - vitrine",
+    "global": true
+   },
+   {
+    "x": 1155,
+    "y": 12,
+    "w": 65,
+    "h": 40,
+    "destino": "02a Entrar",
+    "global": true
+   },
+   {
+    "x": 432,
+    "y": 318,
+    "w": 166,
+    "h": 44,
+    "destino": "03a Criar conta",
+    "global": false
+   },
+   {
+    "x": 606,
+    "y": 318,
+    "w": 147,
+    "h": 44,
+    "destino": "02a Entrar",
+    "global": false
+   },
+   {
+    "x": 220,
+    "y": 557,
+    "w": 323,
+    "h": 118,
+    "destino": "09a Perdidos perto - antes da busca",
+    "global": false
+   },
+   {
+    "x": 559,
+    "y": 557,
+    "w": 323,
+    "h": 118,
+    "destino": "10a Adoção - vitrine",
+    "global": false
+   }
+  ],
+  "02a Entrar": [
+   {
+    "x": 220,
+    "y": 12,
+    "w": 123,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 982,
+    "y": 12,
+    "w": 87,
+    "h": 40,
+    "destino": "09a Perdidos perto - antes da busca",
+    "global": true
+   },
+   {
+    "x": 1072,
+    "y": 12,
+    "w": 78,
+    "h": 40,
+    "destino": "10a Adoção - vitrine",
+    "global": true
+   },
+   {
+    "x": 501,
+    "y": 386,
+    "w": 79,
+    "h": 44,
+    "destino": "02b Entrar - validação",
+    "global": false
+   },
+   {
+    "x": 588,
+    "y": 386,
+    "w": 118,
+    "h": 44,
+    "destino": "03a Criar conta",
+    "global": false
+   }
+  ],
+  "02b Entrar - validação": [
+   {
+    "x": 220,
+    "y": 12,
+    "w": 123,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 982,
+    "y": 12,
+    "w": 87,
+    "h": 40,
+    "destino": "09a Perdidos perto - antes da busca",
+    "global": true
+   },
+   {
+    "x": 1072,
+    "y": 12,
+    "w": 78,
+    "h": 40,
+    "destino": "10a Adoção - vitrine",
+    "global": true
+   },
+   {
+    "x": 1155,
+    "y": 12,
+    "w": 65,
+    "h": 40,
+    "destino": "02a Entrar",
+    "global": true
+   },
+   {
+    "x": 501,
+    "y": 434,
+    "w": 79,
+    "h": 44,
+    "destino": "02c Entrar - erro de login",
+    "global": false
+   }
+  ],
+  "02c Entrar - erro de login": [
+   {
+    "x": 220,
+    "y": 12,
+    "w": 123,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 982,
+    "y": 12,
+    "w": 87,
+    "h": 40,
+    "destino": "09a Perdidos perto - antes da busca",
+    "global": true
+   },
+   {
+    "x": 1072,
+    "y": 12,
+    "w": 78,
+    "h": 40,
+    "destino": "10a Adoção - vitrine",
+    "global": true
+   },
+   {
+    "x": 1155,
+    "y": 12,
+    "w": 65,
+    "h": 40,
+    "destino": "02a Entrar",
+    "global": true
+   },
+   {
+    "x": 501,
+    "y": 448,
+    "w": 79,
+    "h": 44,
+    "destino": "04a Meus pets - lista",
+    "global": false
+   }
+  ],
+  "03a Criar conta": [
+   {
+    "x": 220,
+    "y": 12,
+    "w": 123,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 982,
+    "y": 12,
+    "w": 87,
+    "h": 40,
+    "destino": "09a Perdidos perto - antes da busca",
+    "global": true
+   },
+   {
+    "x": 1072,
+    "y": 12,
+    "w": 78,
+    "h": 40,
+    "destino": "10a Adoção - vitrine",
+    "global": true
+   },
+   {
+    "x": 1155,
+    "y": 12,
+    "w": 65,
+    "h": 40,
+    "destino": "02a Entrar",
+    "global": true
+   },
+   {
+    "x": 501,
+    "y": 685,
+    "w": 118,
+    "h": 44,
+    "destino": "04b Meus pets - vazio",
+    "global": false
+   },
+   {
+    "x": 516,
+    "y": 308,
+    "w": 408,
+    "h": 48,
+    "destino": "03b Criar conta - ONG",
+    "global": false
+   },
+   {
+    "x": 627,
+    "y": 685,
+    "w": 147,
+    "h": 44,
+    "destino": "02a Entrar",
+    "global": false
+   }
+  ],
+  "03b Criar conta - ONG": [
+   {
+    "x": 220,
+    "y": 12,
+    "w": 123,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 982,
+    "y": 12,
+    "w": 87,
+    "h": 40,
+    "destino": "09a Perdidos perto - antes da busca",
+    "global": true
+   },
+   {
+    "x": 1072,
+    "y": 12,
+    "w": 78,
+    "h": 40,
+    "destino": "10a Adoção - vitrine",
+    "global": true
+   },
+   {
+    "x": 1155,
+    "y": 12,
+    "w": 65,
+    "h": 40,
+    "destino": "02a Entrar",
+    "global": true
+   },
+   {
+    "x": 501,
+    "y": 685,
+    "w": 118,
+    "h": 44,
+    "destino": "07a ONG - animais",
+    "global": false
+   },
+   {
+    "x": 516,
+    "y": 246,
+    "w": 408,
+    "h": 48,
+    "destino": "03a Criar conta",
+    "global": false
+   }
+  ],
+  "08a Página do QR - normal": [
+   {
+    "x": 220,
+    "y": 12,
+    "w": 123,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 982,
+    "y": 12,
+    "w": 87,
+    "h": 40,
+    "destino": "09a Perdidos perto - antes da busca",
+    "global": true
+   },
+   {
+    "x": 1072,
+    "y": 12,
+    "w": 78,
+    "h": 40,
+    "destino": "10a Adoção - vitrine",
+    "global": true
+   },
+   {
+    "x": 1155,
+    "y": 12,
+    "w": 65,
+    "h": 40,
+    "destino": "02a Entrar",
+    "global": true
+   },
+   {
+    "x": 481,
+    "y": 935,
+    "w": 478,
+    "h": 52,
+    "destino": "08d Página do QR - tutor avisado",
+    "global": false
+   }
+  ],
+  "08b Página do QR - PERDIDO": [
+   {
+    "x": 220,
+    "y": 12,
+    "w": 123,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 982,
+    "y": 12,
+    "w": 87,
+    "h": 40,
+    "destino": "09a Perdidos perto - antes da busca",
+    "global": true
+   },
+   {
+    "x": 1072,
+    "y": 12,
+    "w": 78,
+    "h": 40,
+    "destino": "10a Adoção - vitrine",
+    "global": true
+   },
+   {
+    "x": 1155,
+    "y": 12,
+    "w": 65,
+    "h": 40,
+    "destino": "02a Entrar",
+    "global": true
+   },
+   {
+    "x": 481,
+    "y": 899,
+    "w": 478,
+    "h": 90,
+    "destino": "08c Página do QR - preenchendo aviso",
+    "global": false
+   },
+   {
+    "x": 481,
+    "y": 1129,
+    "w": 478,
+    "h": 52,
+    "destino": "08d Página do QR - tutor avisado",
+    "global": false
+   }
+  ],
+  "08c Página do QR - preenchendo aviso": [
+   {
+    "x": 220,
+    "y": 12,
+    "w": 123,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 982,
+    "y": 12,
+    "w": 87,
+    "h": 40,
+    "destino": "09a Perdidos perto - antes da busca",
+    "global": true
+   },
+   {
+    "x": 1072,
+    "y": 12,
+    "w": 78,
+    "h": 40,
+    "destino": "10a Adoção - vitrine",
+    "global": true
+   },
+   {
+    "x": 1155,
+    "y": 12,
+    "w": 65,
+    "h": 40,
+    "destino": "02a Entrar",
+    "global": true
+   },
+   {
+    "x": 481,
+    "y": 1129,
+    "w": 478,
+    "h": 52,
+    "destino": "08d Página do QR - tutor avisado",
+    "global": false
+   }
+  ],
+  "08d Página do QR - tutor avisado": [
+   {
+    "x": 220,
+    "y": 12,
+    "w": 123,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 982,
+    "y": 12,
+    "w": 87,
+    "h": 40,
+    "destino": "09a Perdidos perto - antes da busca",
+    "global": true
+   },
+   {
+    "x": 1072,
+    "y": 12,
+    "w": 78,
+    "h": 40,
+    "destino": "10a Adoção - vitrine",
+    "global": true
+   },
+   {
+    "x": 1155,
+    "y": 12,
+    "w": 65,
+    "h": 40,
+    "destino": "02a Entrar",
+    "global": true
+   }
+  ],
+  "08e Página do QR - coleira inválida": [
+   {
+    "x": 220,
+    "y": 12,
+    "w": 123,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 982,
+    "y": 12,
+    "w": 87,
+    "h": 40,
+    "destino": "09a Perdidos perto - antes da busca",
+    "global": true
+   },
+   {
+    "x": 1072,
+    "y": 12,
+    "w": 78,
+    "h": 40,
+    "destino": "10a Adoção - vitrine",
+    "global": true
+   },
+   {
+    "x": 1155,
+    "y": 12,
+    "w": 65,
+    "h": 40,
+    "destino": "02a Entrar",
+    "global": true
+   },
+   {
+    "x": 481,
+    "y": 253,
+    "w": 274,
+    "h": 44,
+    "destino": "09a Perdidos perto - antes da busca",
+    "global": false
+   }
+  ],
+  "09a Perdidos perto - antes da busca": [
+   {
+    "x": 220,
+    "y": 12,
+    "w": 123,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 1072,
+    "y": 12,
+    "w": 78,
+    "h": 40,
+    "destino": "10a Adoção - vitrine",
+    "global": true
+   },
+   {
+    "x": 1155,
+    "y": 12,
+    "w": 65,
+    "h": 40,
+    "destino": "02a Entrar",
+    "global": true
+   },
+   {
+    "x": 388,
+    "y": 205,
+    "w": 211,
+    "h": 44,
+    "destino": "09b Perdidos perto - resultados",
+    "global": false
+   }
+  ],
+  "09b Perdidos perto - resultados": [
+   {
+    "x": 220,
+    "y": 12,
+    "w": 123,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 982,
+    "y": 12,
+    "w": 87,
+    "h": 40,
+    "destino": "09a Perdidos perto - antes da busca",
+    "global": true
+   },
+   {
+    "x": 1072,
+    "y": 12,
+    "w": 78,
+    "h": 40,
+    "destino": "10a Adoção - vitrine",
+    "global": true
+   },
+   {
+    "x": 1155,
+    "y": 12,
+    "w": 65,
+    "h": 40,
+    "destino": "02a Entrar",
+    "global": true
+   }
+  ],
+  "10a Adoção - vitrine": [
+   {
+    "x": 220,
+    "y": 12,
+    "w": 123,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 982,
+    "y": 12,
+    "w": 87,
+    "h": 40,
+    "destino": "09a Perdidos perto - antes da busca",
+    "global": true
+   },
+   {
+    "x": 1155,
+    "y": 12,
+    "w": 65,
+    "h": 40,
+    "destino": "02a Entrar",
+    "global": true
+   },
+   {
+    "x": 241,
+    "y": 567,
+    "w": 166,
+    "h": 44,
+    "destino": "02a Entrar",
+    "global": false
+   },
+   {
+    "x": 1033,
+    "y": 104,
+    "w": 187,
+    "h": 44,
+    "destino": "10b Adoção - vazio",
+    "global": false
+   }
+  ],
+  "10b Adoção - vazio": [
+   {
+    "x": 220,
+    "y": 12,
+    "w": 123,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 982,
+    "y": 12,
+    "w": 87,
+    "h": 40,
+    "destino": "09a Perdidos perto - antes da busca",
+    "global": true
+   },
+   {
+    "x": 1072,
+    "y": 12,
+    "w": 78,
+    "h": 40,
+    "destino": "10a Adoção - vitrine",
+    "global": true
+   },
+   {
+    "x": 1155,
+    "y": 12,
+    "w": 65,
+    "h": 40,
+    "destino": "02a Entrar",
+    "global": true
+   },
+   {
+    "x": 1033,
+    "y": 104,
+    "w": 187,
+    "h": 44,
+    "destino": "10a Adoção - vitrine",
+    "global": false
+   }
+  ],
+  "12 Página não encontrada 404": [
+   {
+    "x": 220,
+    "y": 12,
+    "w": 123,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 982,
+    "y": 12,
+    "w": 87,
+    "h": 40,
+    "destino": "09a Perdidos perto - antes da busca",
+    "global": true
+   },
+   {
+    "x": 1072,
+    "y": 12,
+    "w": 78,
+    "h": 40,
+    "destino": "10a Adoção - vitrine",
+    "global": true
+   },
+   {
+    "x": 1155,
+    "y": 12,
+    "w": 65,
+    "h": 40,
+    "destino": "02a Entrar",
+    "global": true
+   },
+   {
+    "x": 241,
+    "y": 256,
+    "w": 147,
+    "h": 44,
+    "destino": "01 Início",
+    "global": false
+   }
+  ],
+  "11 Offline - página do QR pelo cache": [
+   {
+    "x": 220,
+    "y": 12,
+    "w": 123,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 982,
+    "y": 12,
+    "w": 87,
+    "h": 40,
+    "destino": "09a Perdidos perto - antes da busca",
+    "global": true
+   },
+   {
+    "x": 1072,
+    "y": 12,
+    "w": 78,
+    "h": 40,
+    "destino": "10a Adoção - vitrine",
+    "global": true
+   },
+   {
+    "x": 1155,
+    "y": 12,
+    "w": 65,
+    "h": 40,
+    "destino": "02a Entrar",
+    "global": true
+   }
+  ],
+  "09c Perdidos perto - vazio": [
+   {
+    "x": 220,
+    "y": 12,
+    "w": 123,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 982,
+    "y": 12,
+    "w": 87,
+    "h": 40,
+    "destino": "09a Perdidos perto - antes da busca",
+    "global": true
+   },
+   {
+    "x": 1072,
+    "y": 12,
+    "w": 78,
+    "h": 40,
+    "destino": "10a Adoção - vitrine",
+    "global": true
+   },
+   {
+    "x": 1155,
+    "y": 12,
+    "w": 65,
+    "h": 40,
+    "destino": "02a Entrar",
+    "global": true
+   }
+  ],
+  "04a Meus pets - lista": [
+   {
+    "x": 220,
+    "y": 12,
+    "w": 123,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 895,
+    "y": 12,
+    "w": 87,
+    "h": 40,
+    "destino": "09a Perdidos perto - antes da busca",
+    "global": true
+   },
+   {
+    "x": 986,
+    "y": 12,
+    "w": 78,
+    "h": 40,
+    "destino": "10a Adoção - vitrine",
+    "global": true
+   },
+   {
+    "x": 1171,
+    "y": 12,
+    "w": 49,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 580,
+    "y": 494,
+    "w": 281,
+    "h": 56,
+    "destino": "06c Pet - perdido com leituras",
+    "global": false
+   },
+   {
+    "x": 1083,
+    "y": 104,
+    "w": 137,
+    "h": 44,
+    "destino": "05a Cadastrar pet",
+    "global": false
+   }
+  ],
+  "06c Pet - perdido com leituras": [
+   {
+    "x": 220,
+    "y": 12,
+    "w": 123,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 895,
+    "y": 12,
+    "w": 87,
+    "h": 40,
+    "destino": "09a Perdidos perto - antes da busca",
+    "global": true
+   },
+   {
+    "x": 986,
+    "y": 12,
+    "w": 78,
+    "h": 40,
+    "destino": "10a Adoção - vitrine",
+    "global": true
+   },
+   {
+    "x": 1068,
+    "y": 12,
+    "w": 99,
+    "h": 40,
+    "destino": "04a Meus pets - lista",
+    "global": true
+   },
+   {
+    "x": 1171,
+    "y": 12,
+    "w": 49,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 1051,
+    "y": 160,
+    "w": 77,
+    "h": 44,
+    "destino": "05c Editar pet",
+    "global": false
+   }
+  ],
+  "05c Editar pet": [
+   {
+    "x": 220,
+    "y": 12,
+    "w": 123,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 895,
+    "y": 12,
+    "w": 87,
+    "h": 40,
+    "destino": "09a Perdidos perto - antes da busca",
+    "global": true
+   },
+   {
+    "x": 986,
+    "y": 12,
+    "w": 78,
+    "h": 40,
+    "destino": "10a Adoção - vitrine",
+    "global": true
+   },
+   {
+    "x": 1068,
+    "y": 12,
+    "w": 99,
+    "h": 40,
+    "destino": "04a Meus pets - lista",
+    "global": true
+   },
+   {
+    "x": 1171,
+    "y": 12,
+    "w": 49,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 610,
+    "y": 631,
+    "w": 81,
+    "h": 44,
+    "destino": "06c Pet - perdido com leituras",
+    "global": false
+   },
+   {
+    "x": 501,
+    "y": 631,
+    "w": 101,
+    "h": 44,
+    "destino": "06c Pet - perdido com leituras",
+    "global": false
+   }
+  ],
+  "04c Meus pets - carregando": [
+   {
+    "x": 220,
+    "y": 12,
+    "w": 123,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 895,
+    "y": 12,
+    "w": 87,
+    "h": 40,
+    "destino": "09a Perdidos perto - antes da busca",
+    "global": true
+   },
+   {
+    "x": 986,
+    "y": 12,
+    "w": 78,
+    "h": 40,
+    "destino": "10a Adoção - vitrine",
+    "global": true
+   },
+   {
+    "x": 1068,
+    "y": 12,
+    "w": 99,
+    "h": 40,
+    "destino": "04a Meus pets - lista",
+    "global": true
+   },
+   {
+    "x": 1171,
+    "y": 12,
+    "w": 49,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   }
+  ],
+  "04d Meus pets - erro de rede": [
+   {
+    "x": 220,
+    "y": 12,
+    "w": 123,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 895,
+    "y": 12,
+    "w": 87,
+    "h": 40,
+    "destino": "09a Perdidos perto - antes da busca",
+    "global": true
+   },
+   {
+    "x": 986,
+    "y": 12,
+    "w": 78,
+    "h": 40,
+    "destino": "10a Adoção - vitrine",
+    "global": true
+   },
+   {
+    "x": 1068,
+    "y": 12,
+    "w": 99,
+    "h": 40,
+    "destino": "04a Meus pets - lista",
+    "global": true
+   },
+   {
+    "x": 1171,
+    "y": 12,
+    "w": 49,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 658,
+    "y": 289,
+    "w": 121,
+    "h": 32,
+    "destino": "04c Meus pets - carregando",
+    "global": false
+   }
+  ],
+  "04b Meus pets - vazio": [
+   {
+    "x": 220,
+    "y": 12,
+    "w": 123,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 895,
+    "y": 12,
+    "w": 87,
+    "h": 40,
+    "destino": "09a Perdidos perto - antes da busca",
+    "global": true
+   },
+   {
+    "x": 986,
+    "y": 12,
+    "w": 78,
+    "h": 40,
+    "destino": "10a Adoção - vitrine",
+    "global": true
+   },
+   {
+    "x": 1068,
+    "y": 12,
+    "w": 99,
+    "h": 40,
+    "destino": "04a Meus pets - lista",
+    "global": true
+   },
+   {
+    "x": 1171,
+    "y": 12,
+    "w": 49,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 1083,
+    "y": 104,
+    "w": 137,
+    "h": 44,
+    "destino": "05a Cadastrar pet",
+    "global": false
+   },
+   {
+    "x": 241,
+    "y": 371,
+    "w": 137,
+    "h": 44,
+    "destino": "05a Cadastrar pet",
+    "global": false
+   }
+  ],
+  "05a Cadastrar pet": [
+   {
+    "x": 220,
+    "y": 12,
+    "w": 123,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 895,
+    "y": 12,
+    "w": 87,
+    "h": 40,
+    "destino": "09a Perdidos perto - antes da busca",
+    "global": true
+   },
+   {
+    "x": 986,
+    "y": 12,
+    "w": 78,
+    "h": 40,
+    "destino": "10a Adoção - vitrine",
+    "global": true
+   },
+   {
+    "x": 1068,
+    "y": 12,
+    "w": 99,
+    "h": 40,
+    "destino": "04a Meus pets - lista",
+    "global": true
+   },
+   {
+    "x": 1171,
+    "y": 12,
+    "w": 49,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 610,
+    "y": 722,
+    "w": 81,
+    "h": 44,
+    "destino": "05b Cadastrar pet - validação",
+    "global": false
+   },
+   {
+    "x": 501,
+    "y": 655,
+    "w": 438,
+    "h": 47,
+    "destino": "05d Cadastrar pet - com foto",
+    "global": false
+   },
+   {
+    "x": 501,
+    "y": 722,
+    "w": 101,
+    "h": 44,
+    "destino": "04b Meus pets - vazio",
+    "global": false
+   }
+  ],
+  "05b Cadastrar pet - validação": [
+   {
+    "x": 220,
+    "y": 12,
+    "w": 123,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 895,
+    "y": 12,
+    "w": 87,
+    "h": 40,
+    "destino": "09a Perdidos perto - antes da busca",
+    "global": true
+   },
+   {
+    "x": 986,
+    "y": 12,
+    "w": 78,
+    "h": 40,
+    "destino": "10a Adoção - vitrine",
+    "global": true
+   },
+   {
+    "x": 1068,
+    "y": 12,
+    "w": 99,
+    "h": 40,
+    "destino": "04a Meus pets - lista",
+    "global": true
+   },
+   {
+    "x": 1171,
+    "y": 12,
+    "w": 49,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 501,
+    "y": 679,
+    "w": 438,
+    "h": 47,
+    "destino": "05d Cadastrar pet - com foto",
+    "global": false
+   },
+   {
+    "x": 501,
+    "y": 746,
+    "w": 101,
+    "h": 44,
+    "destino": "04b Meus pets - vazio",
+    "global": false
+   }
+  ],
+  "05d Cadastrar pet - com foto": [
+   {
+    "x": 220,
+    "y": 12,
+    "w": 123,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 895,
+    "y": 12,
+    "w": 87,
+    "h": 40,
+    "destino": "09a Perdidos perto - antes da busca",
+    "global": true
+   },
+   {
+    "x": 986,
+    "y": 12,
+    "w": 78,
+    "h": 40,
+    "destino": "10a Adoção - vitrine",
+    "global": true
+   },
+   {
+    "x": 1068,
+    "y": 12,
+    "w": 99,
+    "h": 40,
+    "destino": "04a Meus pets - lista",
+    "global": true
+   },
+   {
+    "x": 1171,
+    "y": 12,
+    "w": 49,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 610,
+    "y": 978,
+    "w": 81,
+    "h": 44,
+    "destino": "06a Pet - sem coleira",
+    "global": false
+   }
+  ],
+  "06a Pet - sem coleira": [
+   {
+    "x": 220,
+    "y": 12,
+    "w": 123,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 895,
+    "y": 12,
+    "w": 87,
+    "h": 40,
+    "destino": "09a Perdidos perto - antes da busca",
+    "global": true
+   },
+   {
+    "x": 986,
+    "y": 12,
+    "w": 78,
+    "h": 40,
+    "destino": "10a Adoção - vitrine",
+    "global": true
+   },
+   {
+    "x": 1068,
+    "y": 12,
+    "w": 99,
+    "h": 40,
+    "destino": "04a Meus pets - lista",
+    "global": true
+   },
+   {
+    "x": 1171,
+    "y": 12,
+    "w": 49,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 580,
+    "y": 385,
+    "w": 132,
+    "h": 44,
+    "destino": "06b Pet - coleira gerada",
+    "global": false
+   }
+  ],
+  "06b Pet - coleira gerada": [
+   {
+    "x": 220,
+    "y": 12,
+    "w": 123,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 895,
+    "y": 12,
+    "w": 87,
+    "h": 40,
+    "destino": "09a Perdidos perto - antes da busca",
+    "global": true
+   },
+   {
+    "x": 986,
+    "y": 12,
+    "w": 78,
+    "h": 40,
+    "destino": "10a Adoção - vitrine",
+    "global": true
+   },
+   {
+    "x": 1068,
+    "y": 12,
+    "w": 99,
+    "h": 40,
+    "destino": "04a Meus pets - lista",
+    "global": true
+   },
+   {
+    "x": 1171,
+    "y": 12,
+    "w": 49,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 918,
+    "y": 597,
+    "w": 198,
+    "h": 44,
+    "destino": "06c Pet - perdido com leituras",
+    "global": false
+   }
+  ],
+  "10c Adoção - pedido": [
+   {
+    "x": 220,
+    "y": 12,
+    "w": 123,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 895,
+    "y": 12,
+    "w": 87,
+    "h": 40,
+    "destino": "09a Perdidos perto - antes da busca",
+    "global": true
+   },
+   {
+    "x": 986,
+    "y": 12,
+    "w": 78,
+    "h": 40,
+    "destino": "10a Adoção - vitrine",
+    "global": true
+   },
+   {
+    "x": 1068,
+    "y": 12,
+    "w": 99,
+    "h": 40,
+    "destino": "04a Meus pets - lista",
+    "global": true
+   },
+   {
+    "x": 1171,
+    "y": 12,
+    "w": 49,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 241,
+    "y": 731,
+    "w": 138,
+    "h": 44,
+    "destino": "10d Adoção - pedido enviado",
+    "global": false
+   },
+   {
+    "x": 387,
+    "y": 731,
+    "w": 101,
+    "h": 44,
+    "destino": "10a Adoção - vitrine",
+    "global": false
+   }
+  ],
+  "10d Adoção - pedido enviado": [
+   {
+    "x": 220,
+    "y": 12,
+    "w": 123,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 895,
+    "y": 12,
+    "w": 87,
+    "h": 40,
+    "destino": "09a Perdidos perto - antes da busca",
+    "global": true
+   },
+   {
+    "x": 986,
+    "y": 12,
+    "w": 78,
+    "h": 40,
+    "destino": "10a Adoção - vitrine",
+    "global": true
+   },
+   {
+    "x": 1068,
+    "y": 12,
+    "w": 99,
+    "h": 40,
+    "destino": "04a Meus pets - lista",
+    "global": true
+   },
+   {
+    "x": 1171,
+    "y": 12,
+    "w": 49,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   }
+  ],
+  "07a ONG - animais": [
+   {
+    "x": 220,
+    "y": 12,
+    "w": 123,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 895,
+    "y": 12,
+    "w": 87,
+    "h": 40,
+    "destino": "09a Perdidos perto - antes da busca",
+    "global": true
+   },
+   {
+    "x": 986,
+    "y": 12,
+    "w": 78,
+    "h": 40,
+    "destino": "10a Adoção - vitrine",
+    "global": true
+   },
+   {
+    "x": 1068,
+    "y": 12,
+    "w": 99,
+    "h": 40,
+    "destino": "04a Meus pets - lista",
+    "global": true
+   },
+   {
+    "x": 1171,
+    "y": 12,
+    "w": 49,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 918,
+    "y": 493,
+    "w": 281,
+    "h": 56,
+    "destino": "07b ONG - pedidos de adoção",
+    "global": false
+   }
+  ],
+  "07b ONG - pedidos de adoção": [
+   {
+    "x": 220,
+    "y": 12,
+    "w": 123,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 895,
+    "y": 12,
+    "w": 87,
+    "h": 40,
+    "destino": "09a Perdidos perto - antes da busca",
+    "global": true
+   },
+   {
+    "x": 986,
+    "y": 12,
+    "w": 78,
+    "h": 40,
+    "destino": "10a Adoção - vitrine",
+    "global": true
+   },
+   {
+    "x": 1068,
+    "y": 12,
+    "w": 99,
+    "h": 40,
+    "destino": "04a Meus pets - lista",
+    "global": true
+   },
+   {
+    "x": 1171,
+    "y": 12,
+    "w": 49,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   }
+  ]
+ },
+ "mobile": {
+  "01 Início": [
+   {
+    "x": 16,
+    "y": 107,
+    "w": 87,
+    "h": 40,
+    "destino": "09a Perdidos perto - antes da busca",
+    "global": true
+   },
+   {
+    "x": 107,
+    "y": 107,
+    "w": 78,
+    "h": 40,
+    "destino": "10a Adoção - vitrine",
+    "global": true
+   },
+   {
+    "x": 189,
+    "y": 107,
+    "w": 65,
+    "h": 40,
+    "destino": "02a Entrar",
+    "global": true
+   },
+   {
+    "x": 16,
+    "y": 588,
+    "w": 166,
+    "h": 44,
+    "destino": "03a Criar conta",
+    "global": false
+   },
+   {
+    "x": 190,
+    "y": 588,
+    "w": 147,
+    "h": 44,
+    "destino": "02a Entrar",
+    "global": false
+   },
+   {
+    "x": 16,
+    "y": 1079,
+    "w": 358,
+    "h": 118,
+    "destino": "09a Perdidos perto - antes da busca",
+    "global": false
+   },
+   {
+    "x": 16,
+    "y": 1213,
+    "w": 358,
+    "h": 94,
+    "destino": "10a Adoção - vitrine",
+    "global": false
+   }
+  ],
+  "02a Entrar": [
+   {
+    "x": 16,
+    "y": 55,
+    "w": 123,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 16,
+    "y": 107,
+    "w": 87,
+    "h": 40,
+    "destino": "09a Perdidos perto - antes da busca",
+    "global": true
+   },
+   {
+    "x": 107,
+    "y": 107,
+    "w": 78,
+    "h": 40,
+    "destino": "10a Adoção - vitrine",
+    "global": true
+   },
+   {
+    "x": 37,
+    "y": 477,
+    "w": 79,
+    "h": 44,
+    "destino": "02b Entrar - validação",
+    "global": false
+   },
+   {
+    "x": 124,
+    "y": 477,
+    "w": 118,
+    "h": 44,
+    "destino": "03a Criar conta",
+    "global": false
+   }
+  ],
+  "02b Entrar - validação": [
+   {
+    "x": 16,
+    "y": 55,
+    "w": 123,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 16,
+    "y": 107,
+    "w": 87,
+    "h": 40,
+    "destino": "09a Perdidos perto - antes da busca",
+    "global": true
+   },
+   {
+    "x": 107,
+    "y": 107,
+    "w": 78,
+    "h": 40,
+    "destino": "10a Adoção - vitrine",
+    "global": true
+   },
+   {
+    "x": 189,
+    "y": 107,
+    "w": 65,
+    "h": 40,
+    "destino": "02a Entrar",
+    "global": true
+   },
+   {
+    "x": 37,
+    "y": 525,
+    "w": 79,
+    "h": 44,
+    "destino": "02c Entrar - erro de login",
+    "global": false
+   }
+  ],
+  "02c Entrar - erro de login": [
+   {
+    "x": 16,
+    "y": 55,
+    "w": 123,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 16,
+    "y": 107,
+    "w": 87,
+    "h": 40,
+    "destino": "09a Perdidos perto - antes da busca",
+    "global": true
+   },
+   {
+    "x": 107,
+    "y": 107,
+    "w": 78,
+    "h": 40,
+    "destino": "10a Adoção - vitrine",
+    "global": true
+   },
+   {
+    "x": 189,
+    "y": 107,
+    "w": 65,
+    "h": 40,
+    "destino": "02a Entrar",
+    "global": true
+   },
+   {
+    "x": 37,
+    "y": 539,
+    "w": 79,
+    "h": 44,
+    "destino": "04a Meus pets - lista",
+    "global": false
+   }
+  ],
+  "03a Criar conta": [
+   {
+    "x": 16,
+    "y": 55,
+    "w": 123,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 16,
+    "y": 107,
+    "w": 87,
+    "h": 40,
+    "destino": "09a Perdidos perto - antes da busca",
+    "global": true
+   },
+   {
+    "x": 107,
+    "y": 107,
+    "w": 78,
+    "h": 40,
+    "destino": "10a Adoção - vitrine",
+    "global": true
+   },
+   {
+    "x": 189,
+    "y": 107,
+    "w": 65,
+    "h": 40,
+    "destino": "02a Entrar",
+    "global": true
+   },
+   {
+    "x": 37,
+    "y": 800,
+    "w": 118,
+    "h": 44,
+    "destino": "04b Meus pets - vazio",
+    "global": false
+   },
+   {
+    "x": 52,
+    "y": 399,
+    "w": 286,
+    "h": 48,
+    "destino": "03b Criar conta - ONG",
+    "global": false
+   },
+   {
+    "x": 163,
+    "y": 800,
+    "w": 147,
+    "h": 44,
+    "destino": "02a Entrar",
+    "global": false
+   }
+  ],
+  "03b Criar conta - ONG": [
+   {
+    "x": 16,
+    "y": 55,
+    "w": 123,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 16,
+    "y": 107,
+    "w": 87,
+    "h": 40,
+    "destino": "09a Perdidos perto - antes da busca",
+    "global": true
+   },
+   {
+    "x": 107,
+    "y": 107,
+    "w": 78,
+    "h": 40,
+    "destino": "10a Adoção - vitrine",
+    "global": true
+   },
+   {
+    "x": 189,
+    "y": 107,
+    "w": 65,
+    "h": 40,
+    "destino": "02a Entrar",
+    "global": true
+   },
+   {
+    "x": 37,
+    "y": 800,
+    "w": 118,
+    "h": 44,
+    "destino": "07a ONG - animais",
+    "global": false
+   },
+   {
+    "x": 52,
+    "y": 337,
+    "w": 286,
+    "h": 48,
+    "destino": "03a Criar conta",
+    "global": false
+   }
+  ],
+  "08a Página do QR - normal": [
+   {
+    "x": 16,
+    "y": 55,
+    "w": 123,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 16,
+    "y": 107,
+    "w": 87,
+    "h": 40,
+    "destino": "09a Perdidos perto - antes da busca",
+    "global": true
+   },
+   {
+    "x": 107,
+    "y": 107,
+    "w": 78,
+    "h": 40,
+    "destino": "10a Adoção - vitrine",
+    "global": true
+   },
+   {
+    "x": 189,
+    "y": 107,
+    "w": 65,
+    "h": 40,
+    "destino": "02a Entrar",
+    "global": true
+   },
+   {
+    "x": 37,
+    "y": 929,
+    "w": 316,
+    "h": 52,
+    "destino": "08d Página do QR - tutor avisado",
+    "global": false
+   }
+  ],
+  "08b Página do QR - PERDIDO": [
+   {
+    "x": 16,
+    "y": 55,
+    "w": 123,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 16,
+    "y": 107,
+    "w": 87,
+    "h": 40,
+    "destino": "09a Perdidos perto - antes da busca",
+    "global": true
+   },
+   {
+    "x": 107,
+    "y": 107,
+    "w": 78,
+    "h": 40,
+    "destino": "10a Adoção - vitrine",
+    "global": true
+   },
+   {
+    "x": 189,
+    "y": 107,
+    "w": 65,
+    "h": 40,
+    "destino": "02a Entrar",
+    "global": true
+   },
+   {
+    "x": 37,
+    "y": 964,
+    "w": 316,
+    "h": 90,
+    "destino": "08c Página do QR - preenchendo aviso",
+    "global": false
+   },
+   {
+    "x": 37,
+    "y": 1194,
+    "w": 316,
+    "h": 52,
+    "destino": "08d Página do QR - tutor avisado",
+    "global": false
+   }
+  ],
+  "08c Página do QR - preenchendo aviso": [
+   {
+    "x": 16,
+    "y": 55,
+    "w": 123,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 16,
+    "y": 107,
+    "w": 87,
+    "h": 40,
+    "destino": "09a Perdidos perto - antes da busca",
+    "global": true
+   },
+   {
+    "x": 107,
+    "y": 107,
+    "w": 78,
+    "h": 40,
+    "destino": "10a Adoção - vitrine",
+    "global": true
+   },
+   {
+    "x": 189,
+    "y": 107,
+    "w": 65,
+    "h": 40,
+    "destino": "02a Entrar",
+    "global": true
+   },
+   {
+    "x": 37,
+    "y": 1194,
+    "w": 316,
+    "h": 52,
+    "destino": "08d Página do QR - tutor avisado",
+    "global": false
+   }
+  ],
+  "08d Página do QR - tutor avisado": [
+   {
+    "x": 16,
+    "y": 55,
+    "w": 123,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 16,
+    "y": 107,
+    "w": 87,
+    "h": 40,
+    "destino": "09a Perdidos perto - antes da busca",
+    "global": true
+   },
+   {
+    "x": 107,
+    "y": 107,
+    "w": 78,
+    "h": 40,
+    "destino": "10a Adoção - vitrine",
+    "global": true
+   },
+   {
+    "x": 189,
+    "y": 107,
+    "w": 65,
+    "h": 40,
+    "destino": "02a Entrar",
+    "global": true
+   }
+  ],
+  "08e Página do QR - coleira inválida": [
+   {
+    "x": 16,
+    "y": 55,
+    "w": 123,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 16,
+    "y": 107,
+    "w": 87,
+    "h": 40,
+    "destino": "09a Perdidos perto - antes da busca",
+    "global": true
+   },
+   {
+    "x": 107,
+    "y": 107,
+    "w": 78,
+    "h": 40,
+    "destino": "10a Adoção - vitrine",
+    "global": true
+   },
+   {
+    "x": 189,
+    "y": 107,
+    "w": 65,
+    "h": 40,
+    "destino": "02a Entrar",
+    "global": true
+   },
+   {
+    "x": 37,
+    "y": 416,
+    "w": 274,
+    "h": 44,
+    "destino": "09a Perdidos perto - antes da busca",
+    "global": false
+   }
+  ],
+  "09a Perdidos perto - antes da busca": [
+   {
+    "x": 16,
+    "y": 55,
+    "w": 123,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 107,
+    "y": 107,
+    "w": 78,
+    "h": 40,
+    "destino": "10a Adoção - vitrine",
+    "global": true
+   },
+   {
+    "x": 189,
+    "y": 107,
+    "w": 65,
+    "h": 40,
+    "destino": "02a Entrar",
+    "global": true
+   },
+   {
+    "x": 37,
+    "y": 422,
+    "w": 211,
+    "h": 44,
+    "destino": "09b Perdidos perto - resultados",
+    "global": false
+   }
+  ],
+  "09b Perdidos perto - resultados": [
+   {
+    "x": 16,
+    "y": 55,
+    "w": 123,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 16,
+    "y": 107,
+    "w": 87,
+    "h": 40,
+    "destino": "09a Perdidos perto - antes da busca",
+    "global": true
+   },
+   {
+    "x": 107,
+    "y": 107,
+    "w": 78,
+    "h": 40,
+    "destino": "10a Adoção - vitrine",
+    "global": true
+   },
+   {
+    "x": 189,
+    "y": 107,
+    "w": 65,
+    "h": 40,
+    "destino": "02a Entrar",
+    "global": true
+   }
+  ],
+  "10a Adoção - vitrine": [
+   {
+    "x": 16,
+    "y": 55,
+    "w": 123,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 16,
+    "y": 107,
+    "w": 87,
+    "h": 40,
+    "destino": "09a Perdidos perto - antes da busca",
+    "global": true
+   },
+   {
+    "x": 189,
+    "y": 107,
+    "w": 65,
+    "h": 40,
+    "destino": "02a Entrar",
+    "global": true
+   },
+   {
+    "x": 37,
+    "y": 741,
+    "w": 166,
+    "h": 44,
+    "destino": "02a Entrar",
+    "global": false
+   },
+   {
+    "x": 16,
+    "y": 291,
+    "w": 187,
+    "h": 44,
+    "destino": "10b Adoção - vazio",
+    "global": false
+   }
+  ],
+  "10b Adoção - vazio": [
+   {
+    "x": 16,
+    "y": 55,
+    "w": 123,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 16,
+    "y": 107,
+    "w": 87,
+    "h": 40,
+    "destino": "09a Perdidos perto - antes da busca",
+    "global": true
+   },
+   {
+    "x": 107,
+    "y": 107,
+    "w": 78,
+    "h": 40,
+    "destino": "10a Adoção - vitrine",
+    "global": true
+   },
+   {
+    "x": 189,
+    "y": 107,
+    "w": 65,
+    "h": 40,
+    "destino": "02a Entrar",
+    "global": true
+   },
+   {
+    "x": 16,
+    "y": 291,
+    "w": 187,
+    "h": 44,
+    "destino": "10a Adoção - vitrine",
+    "global": false
+   }
+  ],
+  "12 Página não encontrada 404": [
+   {
+    "x": 16,
+    "y": 55,
+    "w": 123,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 16,
+    "y": 107,
+    "w": 87,
+    "h": 40,
+    "destino": "09a Perdidos perto - antes da busca",
+    "global": true
+   },
+   {
+    "x": 107,
+    "y": 107,
+    "w": 78,
+    "h": 40,
+    "destino": "10a Adoção - vitrine",
+    "global": true
+   },
+   {
+    "x": 189,
+    "y": 107,
+    "w": 65,
+    "h": 40,
+    "destino": "02a Entrar",
+    "global": true
+   },
+   {
+    "x": 37,
+    "y": 419,
+    "w": 147,
+    "h": 44,
+    "destino": "01 Início",
+    "global": false
+   }
+  ],
+  "11 Offline - página do QR pelo cache": [
+   {
+    "x": 16,
+    "y": 55,
+    "w": 123,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 16,
+    "y": 107,
+    "w": 87,
+    "h": 40,
+    "destino": "09a Perdidos perto - antes da busca",
+    "global": true
+   },
+   {
+    "x": 107,
+    "y": 107,
+    "w": 78,
+    "h": 40,
+    "destino": "10a Adoção - vitrine",
+    "global": true
+   },
+   {
+    "x": 189,
+    "y": 107,
+    "w": 65,
+    "h": 40,
+    "destino": "02a Entrar",
+    "global": true
+   }
+  ],
+  "09c Perdidos perto - vazio": [
+   {
+    "x": 16,
+    "y": 55,
+    "w": 123,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 16,
+    "y": 107,
+    "w": 87,
+    "h": 40,
+    "destino": "09a Perdidos perto - antes da busca",
+    "global": true
+   },
+   {
+    "x": 107,
+    "y": 107,
+    "w": 78,
+    "h": 40,
+    "destino": "10a Adoção - vitrine",
+    "global": true
+   },
+   {
+    "x": 189,
+    "y": 107,
+    "w": 65,
+    "h": 40,
+    "destino": "02a Entrar",
+    "global": true
+   }
+  ],
+  "04a Meus pets - lista": [
+   {
+    "x": 16,
+    "y": 55,
+    "w": 123,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 16,
+    "y": 107,
+    "w": 87,
+    "h": 40,
+    "destino": "09a Perdidos perto - antes da busca",
+    "global": true
+   },
+   {
+    "x": 107,
+    "y": 107,
+    "w": 78,
+    "h": 40,
+    "destino": "10a Adoção - vitrine",
+    "global": true
+   },
+   {
+    "x": 292,
+    "y": 107,
+    "w": 49,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 37,
+    "y": 1034,
+    "w": 316,
+    "h": 56,
+    "destino": "06c Pet - perdido com leituras",
+    "global": false
+   },
+   {
+    "x": 237,
+    "y": 195,
+    "w": 137,
+    "h": 44,
+    "destino": "05a Cadastrar pet",
+    "global": false
+   }
+  ],
+  "06c Pet - perdido com leituras": [
+   {
+    "x": 16,
+    "y": 55,
+    "w": 123,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 16,
+    "y": 107,
+    "w": 87,
+    "h": 40,
+    "destino": "09a Perdidos perto - antes da busca",
+    "global": true
+   },
+   {
+    "x": 107,
+    "y": 107,
+    "w": 78,
+    "h": 40,
+    "destino": "10a Adoção - vitrine",
+    "global": true
+   },
+   {
+    "x": 189,
+    "y": 107,
+    "w": 99,
+    "h": 40,
+    "destino": "04a Meus pets - lista",
+    "global": true
+   },
+   {
+    "x": 292,
+    "y": 107,
+    "w": 49,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 16,
+    "y": 323,
+    "w": 77,
+    "h": 44,
+    "destino": "05c Editar pet",
+    "global": false
+   }
+  ],
+  "05c Editar pet": [
+   {
+    "x": 16,
+    "y": 55,
+    "w": 123,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 16,
+    "y": 107,
+    "w": 87,
+    "h": 40,
+    "destino": "09a Perdidos perto - antes da busca",
+    "global": true
+   },
+   {
+    "x": 107,
+    "y": 107,
+    "w": 78,
+    "h": 40,
+    "destino": "10a Adoção - vitrine",
+    "global": true
+   },
+   {
+    "x": 189,
+    "y": 107,
+    "w": 99,
+    "h": 40,
+    "destino": "04a Meus pets - lista",
+    "global": true
+   },
+   {
+    "x": 292,
+    "y": 107,
+    "w": 49,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 146,
+    "y": 722,
+    "w": 81,
+    "h": 44,
+    "destino": "06c Pet - perdido com leituras",
+    "global": false
+   },
+   {
+    "x": 37,
+    "y": 722,
+    "w": 101,
+    "h": 44,
+    "destino": "06c Pet - perdido com leituras",
+    "global": false
+   }
+  ],
+  "04c Meus pets - carregando": [
+   {
+    "x": 16,
+    "y": 55,
+    "w": 123,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 16,
+    "y": 107,
+    "w": 87,
+    "h": 40,
+    "destino": "09a Perdidos perto - antes da busca",
+    "global": true
+   },
+   {
+    "x": 107,
+    "y": 107,
+    "w": 78,
+    "h": 40,
+    "destino": "10a Adoção - vitrine",
+    "global": true
+   },
+   {
+    "x": 189,
+    "y": 107,
+    "w": 99,
+    "h": 40,
+    "destino": "04a Meus pets - lista",
+    "global": true
+   },
+   {
+    "x": 292,
+    "y": 107,
+    "w": 49,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   }
+  ],
+  "04d Meus pets - erro de rede": [
+   {
+    "x": 16,
+    "y": 55,
+    "w": 123,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 16,
+    "y": 107,
+    "w": 87,
+    "h": 40,
+    "destino": "09a Perdidos perto - antes da busca",
+    "global": true
+   },
+   {
+    "x": 107,
+    "y": 107,
+    "w": 78,
+    "h": 40,
+    "destino": "10a Adoção - vitrine",
+    "global": true
+   },
+   {
+    "x": 189,
+    "y": 107,
+    "w": 99,
+    "h": 40,
+    "destino": "04a Meus pets - lista",
+    "global": true
+   },
+   {
+    "x": 292,
+    "y": 107,
+    "w": 49,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 122,
+    "y": 460,
+    "w": 121,
+    "h": 32,
+    "destino": "04c Meus pets - carregando",
+    "global": false
+   }
+  ],
+  "04b Meus pets - vazio": [
+   {
+    "x": 16,
+    "y": 55,
+    "w": 123,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 16,
+    "y": 107,
+    "w": 87,
+    "h": 40,
+    "destino": "09a Perdidos perto - antes da busca",
+    "global": true
+   },
+   {
+    "x": 107,
+    "y": 107,
+    "w": 78,
+    "h": 40,
+    "destino": "10a Adoção - vitrine",
+    "global": true
+   },
+   {
+    "x": 189,
+    "y": 107,
+    "w": 99,
+    "h": 40,
+    "destino": "04a Meus pets - lista",
+    "global": true
+   },
+   {
+    "x": 292,
+    "y": 107,
+    "w": 49,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 237,
+    "y": 195,
+    "w": 137,
+    "h": 44,
+    "destino": "05a Cadastrar pet",
+    "global": false
+   },
+   {
+    "x": 37,
+    "y": 542,
+    "w": 137,
+    "h": 44,
+    "destino": "05a Cadastrar pet",
+    "global": false
+   }
+  ],
+  "05a Cadastrar pet": [
+   {
+    "x": 16,
+    "y": 55,
+    "w": 123,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 16,
+    "y": 107,
+    "w": 87,
+    "h": 40,
+    "destino": "09a Perdidos perto - antes da busca",
+    "global": true
+   },
+   {
+    "x": 107,
+    "y": 107,
+    "w": 78,
+    "h": 40,
+    "destino": "10a Adoção - vitrine",
+    "global": true
+   },
+   {
+    "x": 189,
+    "y": 107,
+    "w": 99,
+    "h": 40,
+    "destino": "04a Meus pets - lista",
+    "global": true
+   },
+   {
+    "x": 292,
+    "y": 107,
+    "w": 49,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 146,
+    "y": 837,
+    "w": 81,
+    "h": 44,
+    "destino": "05b Cadastrar pet - validação",
+    "global": false
+   },
+   {
+    "x": 37,
+    "y": 770,
+    "w": 316,
+    "h": 47,
+    "destino": "05d Cadastrar pet - com foto",
+    "global": false
+   },
+   {
+    "x": 37,
+    "y": 837,
+    "w": 101,
+    "h": 44,
+    "destino": "04b Meus pets - vazio",
+    "global": false
+   }
+  ],
+  "05b Cadastrar pet - validação": [
+   {
+    "x": 16,
+    "y": 55,
+    "w": 123,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 16,
+    "y": 107,
+    "w": 87,
+    "h": 40,
+    "destino": "09a Perdidos perto - antes da busca",
+    "global": true
+   },
+   {
+    "x": 107,
+    "y": 107,
+    "w": 78,
+    "h": 40,
+    "destino": "10a Adoção - vitrine",
+    "global": true
+   },
+   {
+    "x": 189,
+    "y": 107,
+    "w": 99,
+    "h": 40,
+    "destino": "04a Meus pets - lista",
+    "global": true
+   },
+   {
+    "x": 292,
+    "y": 107,
+    "w": 49,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 37,
+    "y": 794,
+    "w": 316,
+    "h": 47,
+    "destino": "05d Cadastrar pet - com foto",
+    "global": false
+   },
+   {
+    "x": 37,
+    "y": 861,
+    "w": 101,
+    "h": 44,
+    "destino": "04b Meus pets - vazio",
+    "global": false
+   }
+  ],
+  "05d Cadastrar pet - com foto": [
+   {
+    "x": 16,
+    "y": 55,
+    "w": 123,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 16,
+    "y": 107,
+    "w": 87,
+    "h": 40,
+    "destino": "09a Perdidos perto - antes da busca",
+    "global": true
+   },
+   {
+    "x": 107,
+    "y": 107,
+    "w": 78,
+    "h": 40,
+    "destino": "10a Adoção - vitrine",
+    "global": true
+   },
+   {
+    "x": 189,
+    "y": 107,
+    "w": 99,
+    "h": 40,
+    "destino": "04a Meus pets - lista",
+    "global": true
+   },
+   {
+    "x": 292,
+    "y": 107,
+    "w": 49,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 146,
+    "y": 1090,
+    "w": 81,
+    "h": 44,
+    "destino": "06a Pet - sem coleira",
+    "global": false
+   }
+  ],
+  "06a Pet - sem coleira": [
+   {
+    "x": 16,
+    "y": 55,
+    "w": 123,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 16,
+    "y": 107,
+    "w": 87,
+    "h": 40,
+    "destino": "09a Perdidos perto - antes da busca",
+    "global": true
+   },
+   {
+    "x": 107,
+    "y": 107,
+    "w": 78,
+    "h": 40,
+    "destino": "10a Adoção - vitrine",
+    "global": true
+   },
+   {
+    "x": 189,
+    "y": 107,
+    "w": 99,
+    "h": 40,
+    "destino": "04a Meus pets - lista",
+    "global": true
+   },
+   {
+    "x": 292,
+    "y": 107,
+    "w": 49,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 37,
+    "y": 809,
+    "w": 132,
+    "h": 44,
+    "destino": "06b Pet - coleira gerada",
+    "global": false
+   }
+  ],
+  "06b Pet - coleira gerada": [
+   {
+    "x": 16,
+    "y": 55,
+    "w": 123,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 16,
+    "y": 107,
+    "w": 87,
+    "h": 40,
+    "destino": "09a Perdidos perto - antes da busca",
+    "global": true
+   },
+   {
+    "x": 107,
+    "y": 107,
+    "w": 78,
+    "h": 40,
+    "destino": "10a Adoção - vitrine",
+    "global": true
+   },
+   {
+    "x": 189,
+    "y": 107,
+    "w": 99,
+    "h": 40,
+    "destino": "04a Meus pets - lista",
+    "global": true
+   },
+   {
+    "x": 292,
+    "y": 107,
+    "w": 49,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 37,
+    "y": 1542,
+    "w": 198,
+    "h": 44,
+    "destino": "06c Pet - perdido com leituras",
+    "global": false
+   }
+  ],
+  "10c Adoção - pedido": [
+   {
+    "x": 16,
+    "y": 55,
+    "w": 123,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 16,
+    "y": 107,
+    "w": 87,
+    "h": 40,
+    "destino": "09a Perdidos perto - antes da busca",
+    "global": true
+   },
+   {
+    "x": 107,
+    "y": 107,
+    "w": 78,
+    "h": 40,
+    "destino": "10a Adoção - vitrine",
+    "global": true
+   },
+   {
+    "x": 189,
+    "y": 107,
+    "w": 99,
+    "h": 40,
+    "destino": "04a Meus pets - lista",
+    "global": true
+   },
+   {
+    "x": 292,
+    "y": 107,
+    "w": 49,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 37,
+    "y": 881,
+    "w": 138,
+    "h": 44,
+    "destino": "10d Adoção - pedido enviado",
+    "global": false
+   },
+   {
+    "x": 183,
+    "y": 881,
+    "w": 101,
+    "h": 44,
+    "destino": "10a Adoção - vitrine",
+    "global": false
+   }
+  ],
+  "10d Adoção - pedido enviado": [
+   {
+    "x": 16,
+    "y": 55,
+    "w": 123,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 16,
+    "y": 107,
+    "w": 87,
+    "h": 40,
+    "destino": "09a Perdidos perto - antes da busca",
+    "global": true
+   },
+   {
+    "x": 107,
+    "y": 107,
+    "w": 78,
+    "h": 40,
+    "destino": "10a Adoção - vitrine",
+    "global": true
+   },
+   {
+    "x": 189,
+    "y": 107,
+    "w": 99,
+    "h": 40,
+    "destino": "04a Meus pets - lista",
+    "global": true
+   },
+   {
+    "x": 292,
+    "y": 107,
+    "w": 49,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   }
+  ],
+  "07a ONG - animais": [
+   {
+    "x": 16,
+    "y": 55,
+    "w": 123,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 16,
+    "y": 107,
+    "w": 87,
+    "h": 40,
+    "destino": "09a Perdidos perto - antes da busca",
+    "global": true
+   },
+   {
+    "x": 107,
+    "y": 107,
+    "w": 78,
+    "h": 40,
+    "destino": "10a Adoção - vitrine",
+    "global": true
+   },
+   {
+    "x": 189,
+    "y": 107,
+    "w": 99,
+    "h": 40,
+    "destino": "04a Meus pets - lista",
+    "global": true
+   },
+   {
+    "x": 292,
+    "y": 107,
+    "w": 49,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 37,
+    "y": 1456,
+    "w": 316,
+    "h": 56,
+    "destino": "07b ONG - pedidos de adoção",
+    "global": false
+   }
+  ],
+  "07b ONG - pedidos de adoção": [
+   {
+    "x": 16,
+    "y": 55,
+    "w": 123,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   },
+   {
+    "x": 16,
+    "y": 107,
+    "w": 87,
+    "h": 40,
+    "destino": "09a Perdidos perto - antes da busca",
+    "global": true
+   },
+   {
+    "x": 107,
+    "y": 107,
+    "w": 78,
+    "h": 40,
+    "destino": "10a Adoção - vitrine",
+    "global": true
+   },
+   {
+    "x": 189,
+    "y": 107,
+    "w": 99,
+    "h": 40,
+    "destino": "04a Meus pets - lista",
+    "global": true
+   },
+   {
+    "x": 292,
+    "y": 107,
+    "w": 49,
+    "h": 40,
+    "destino": "01 Início",
+    "global": true
+   }
+  ]
+ }
+}

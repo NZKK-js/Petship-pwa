@@ -1,0 +1,40 @@
+▶ SQL injection · login e cadastro
+  ✔ login (bypass de login) nunca autentica (231.248988ms)
+  ✔ login (UNION) nunca autentica (101.545373ms)
+  ✔ login (stacked queries) nunca autentica (100.218193ms)
+  ✔ login (time-based) nunca autentica (119.105317ms)
+  ✔ login (error-based) nunca autentica (95.562403ms)
+  ✔ login (out-of-band) nunca autentica (58.14451ms)
+  ✔ login (codificação e aspas) nunca autentica (190.366265ms)
+  ✔ cadastro com payload no nome guarda o texto exato e não altera outras contas (692.554839ms)
+✔ SQL injection · login e cadastro (1845.804333ms)
+▶ SQL injection · parâmetros de rota e query string
+  ✔ bypass de login: 18 entradas × 6 payloads → só 4xx (162.054554ms)
+  ✔ UNION: 18 entradas × 3 payloads → só 4xx (109.772168ms)
+  ✔ stacked queries: 18 entradas × 3 payloads → só 4xx (114.995358ms)
+  ✔ time-based: 18 entradas × 4 payloads → só 4xx (114.082371ms)
+  ✔ error-based: 18 entradas × 3 payloads → só 4xx (96.271286ms)
+  ✔ out-of-band: 18 entradas × 2 payloads → só 4xx (70.1988ms)
+  ✔ codificação e aspas: 18 entradas × 5 payloads → só 4xx (171.453953ms)
+✔ SQL injection · parâmetros de rota e query string (839.408036ms)
+▶ SQL injection · campos de texto gravados (segunda ordem)
+  ✔ payloads em todos os campos gravados voltam idênticos e não quebram as listagens (793.635891ms)
+✔ SQL injection · campos de texto gravados (segunda ordem) (793.821984ms)
+▶ SQL injection · cabeçalhos e cookie
+  ✔ payloads no cookie de sessão e no X-Forwarded-For não causam erro nem autenticam (39.26976ms)
+✔ SQL injection · cabeçalhos e cookie (39.432439ms)
+▶ SQL injection · blind (verdadeiro × falso)
+  ✔ condições verdadeira e falsa produzem exatamente a mesma resposta (49.905527ms)
+✔ SQL injection · blind (verdadeiro × falso) (50.104883ms)
+  775 requisições maliciosas enviadas
+▶ SQL injection · integridade final
+  ✔ nenhuma tabela apagada, nenhum papel alterado, alerta e coleira originais intactos (26.496941ms)
+✔ SQL injection · integridade final (26.645169ms)
+ℹ tests 19
+ℹ suites 6
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3750.329561
