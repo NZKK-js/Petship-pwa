@@ -1,0 +1,119 @@
+<p><a routerLink="/meus-pets">← Meus pets</a></p>
+
+@if (carregando()) {
+  <p role="status">Carregando...</p>
+} @else if (pet(); as p) {
+  <section class="page-header">
+    <div>
+      <h1>
+        {{ p.nome }}
+        @if (p.alertaAtivo) { <span class="selo-perdido">PERDIDO</span> }
+      </h1>
+      <p>
+        {{ especies[p.especie] }}
+        @if (p.porte) { · {{ portes[p.porte] }} }
+        @if (p.disponivelAdocao) { · disponível para adoção }
+      </p>
+    </div>
+    <div class="actions">
+      <a class="button secondary" [routerLink]="['/meus-pets', p.id, 'editar']">Editar</a>
+      <button type="button" class="button danger" (click)="excluir()" [disabled]="ocupado()">Excluir</button>
+    </div>
+  </section>
+
+  <div role="status" aria-live="polite">
+    @if (aviso()) { <p class="success">{{ aviso() }}</p> }
+    @if (erro()) { <p class="error">{{ erro() }}</p> }
+  </div>
+
+  <div class="grid detalhe">
+    <section class="card stack">
+      @if (p.fotoUrl) {
+        <img class="foto-pet" [src]="p.fotoUrl" [alt]="'Foto de ' + p.nome">
+      } @else {
+        <div class="foto-pet sem-foto" aria-hidden="true">🐾</div>
+      }
+      @if (p.descricao) { <p class="quebra">{{ p.descricao }}</p> }
+    </section>
+
+    <section class="card stack">
+      <h2>Coleira QR</h2>
+      @if (qrUrl(); as qr) {
+        <img class="qr" [src]="qr" [alt]="'QR code da coleira de ' + p.nome" width="220" height="220">
+        <div class="actions">
+          <a class="button small" [href]="qr" download="coleira-petship.png">Baixar QR</a>
+          <button type="button" class="button small secondary" (click)="gerarColeira()" [disabled]="ocupado()">Gerar outra</button>
+        </div>
+        @if (linkPublico(); as link) {
+          <p class="muted">Página pública: <a [href]="link" target="_blank" rel="noopener noreferrer">{{ link }}</a></p>
+        }
+      } @else {
+        <p>Gere a coleira para imprimir o QR code.</p>
+        <button type="button" class="button" (click)="gerarColeira()" [disabled]="ocupado()">Gerar coleira</button>
+      }
+    </section>
+
+    <section class="card stack">
+      <h2>Alerta de perdido</h2>
+      @if (p.alertaAtivo; as alerta) {
+        <p>Ativo desde {{ alerta.criadoEm | date: 'short' }}.</p>
+        @if (alerta.descricao) { <p class="quebra">{{ alerta.descricao }}</p> }
+        <button type="button" class="button" (click)="encerrarAlerta()" [disabled]="ocupado()">Encontrei! Encerrar alerta</button>
+      } @else {
+        <form (ngSubmit)="marcarPerdido()">
+          <label for="descricao-alerta">Onde e quando sumiu? (opcional)</label>
+          <textarea id="descricao-alerta" name="descricao" [(ngModel)]="descricaoAlerta" maxlength="300"></textarea>
+          <p class="muted">Usamos sua localização atual, arredondada (~100 m), para mostrar o alerta no mapa.</p>
+          <button type="submit" class="button danger" [disabled]="ocupado()">Marcar como perdido</button>
+        </form>
+      }
+    </section>
+  </div>
+
+  <section class="card espaco">
+    <h2>Leituras do QR</h2>
+    @if (leituras().length === 0) {
+      <p class="muted">Nenhuma leitura ainda.</p>
+    } @else {
+      <ul class="lista-simples">
+        @for (l of leituras(); track l.id) {
+          <li>
+            <strong>{{ l.criadaEm | date: 'short' }}</strong>
+            @if (!l.coleiraAtual) { <span class="muted"> (coleira antiga)</span> }
+            @if (l.mensagem) { <p class="quebra">“{{ l.mensagem }}”</p> }
+            @if (l.contato) { <p>Contato deixado: {{ l.contato }}</p> }
+            @if (l.lat !== null && l.lng !== null) {
+              <a [href]="linkDoMapa(l.lat, l.lng!)" target="_blank" rel="noopener noreferrer">Ver local aproximado no mapa</a>
+            } @else {
+              <span class="muted">Sem localização</span>
+            }
+          </li>
+        }
+      </ul>
+    }
+  </section>
+
+  @if (p.disponivelAdocao) {
+    <section class="card espaco">
+      <h2>Pedidos de adoção</h2>
+      @if (solicitacoes().length === 0) {
+        <p class="muted">Nenhum pedido ainda.</p>
+      } @else {
+        <ul class="lista-simples">
+          @for (s of solicitacoes(); track s.id) {
+            <li>
+              <strong>{{ s.adotante.nome }}</strong> · {{ s.adotante.email }}
+              <span class="muted"> · {{ s.criadaEm | date: 'short' }}</span>
+              @if (s.mensagem) { <p class="quebra">{{ s.mensagem }}</p> }
+            </li>
+          }
+        </ul>
+      }
+    </section>
+  }
+} @else {
+  <section class="card stack">
+    <p class="error">{{ erro() || 'Pet não encontrado.' }}</p>
+    <a class="button" routerLink="/meus-pets">Voltar</a>
+  </section>
+}

@@ -1,0 +1,44 @@
+<section class="hero">
+  <img class="hero-logo" src="logo/petship-logo.png" alt="Logo do Petship" width="611" height="720">
+  <div class="hero-texto">
+    <h1>Escaneou a coleira, o pet volta para casa.</h1>
+    <p>
+      O Petship coloca um QR code na coleira do seu pet. Quem encontrar o animal aponta a câmera do
+      celular, vê de quem ele é e avisa você na hora, sem ver seu telefone nem endereço.
+    </p>
+    <div class="actions">
+      @if (auth.logado()) {
+        <a class="button" routerLink="/meus-pets">Ir para meus pets</a>
+      } @else {
+        <a class="button" routerLink="/cadastro">Criar conta grátis</a>
+        <a class="button secondary" routerLink="/entrar">Já tenho conta</a>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="grid passos" aria-label="Como funciona">
+  <article class="card">
+    <h2>1. Cadastre e gere o QR</h2>
+    <p>Foto, nome e espécie. O Petship gera um QR único e impossível de adivinhar.</p>
+  </article>
+  <article class="card">
+    <h2>2. Alguém escaneia</h2>
+    <p>Funciona na câmera de qualquer celular, sem instalar nada.</p>
+  </article>
+  <article class="card">
+    <h2>3. Você é avisado</h2>
+    <p>Notificação no celular com a localização aproximada de onde o pet foi visto.</p>
+  </article>
+</section>
+
+<section class="grid atalhos">
+  <a class="card atalho" routerLink="/alertas">
+    <strong>Pets perdidos perto de você</strong>
+    <span class="muted">Ajude a encontrar quem fugiu na sua região.</span>
+  </a>
+  <a class="card atalho" routerLink="/adocao">
+    <strong>Adoção</strong>
+    <span class="muted">Animais de ONGs esperando uma casa.</span>
+  </a>
+</section>

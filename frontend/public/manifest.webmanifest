@@ -1,11 +1,18 @@
 {
-  "name": "CRUD PWA Angular",
-  "short_name": "CRUD PWA",
-  "theme_color": "#111827",
-  "background_color": "#f5f7fb",
+  "name": "Petship · Escaneou a coleira, o pet volta para casa",
+  "short_name": "Petship",
+  "description": "Coleira com QR code, alerta de pet perdido e adoção.",
+  "lang": "pt-BR",
+  "theme_color": "#0F766E",
+  "background_color": "#FFFFFF",
   "display": "standalone",
+  "orientation": "portrait",
   "scope": "/",
-  "start_url": "/produtos",
+  "start_url": "/meus-pets",
+  "categories": [
+    "lifestyle",
+    "utilities"
+  ],
   "icons": [
     {
       "src": "icons/icon-72x72.png",
@@ -46,6 +53,40 @@
       "src": "icons/icon-512x512.png",
       "sizes": "512x512",
       "type": "image/png"
+    },
+    {
+      "src": "icons/maskable-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Meus pets",
+      "url": "/meus-pets",
+      "icons": [
+        {
+          "src": "icons/icon-96x96.png",
+          "sizes": "96x96"
+        }
+      ]
+    },
+    {
+      "name": "Alertas perto de mim",
+      "url": "/alertas",
+      "icons": [
+        {
+          "src": "icons/icon-96x96.png",
+          "sizes": "96x96"
+        }
+      ]
     }
   ]
 }

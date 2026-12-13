@@ -1,0 +1,67 @@
+<section class="page-header">
+  <div>
+    <h1>Adoção</h1>
+    <p>Animais de ONGs e protetores esperando uma casa.</p>
+  </div>
+  <form class="linha" (ngSubmit)="carregar()">
+    <label for="especie" class="visualmente-oculto">Espécie</label>
+    <select id="especie" name="especie" [(ngModel)]="especie" (ngModelChange)="carregar()">
+      <option value="">Todas as espécies</option>
+      <option value="cao">Cães</option>
+      <option value="gato">Gatos</option>
+      <option value="outro">Outros</option>
+    </select>
+  </form>
+</section>
+
+<div role="status" aria-live="polite">
+  @if (carregando()) {
+    <p>Carregando...</p>
+  } @else if (erro()) {
+    <p class="error">{{ erro() }}</p>
+  } @else if (animais().length === 0) {
+    <p class="card">Nenhum animal disponível agora. Volte em breve!</p>
+  }
+</div>
+
+@if (!carregando() && !erro()) {
+  <ul class="grid lista-pets">
+    @for (a of animais(); track a.id) {
+      <li class="card stack">
+        @if (a.fotoUrl) {
+          <img class="foto-pet" [src]="a.fotoUrl" [alt]="'Foto de ' + a.nome" loading="lazy">
+        } @else {
+          <div class="foto-pet sem-foto" aria-hidden="true">🐾</div>
+        }
+        <div>
+          <h2>{{ a.nome }}</h2>
+          <p class="muted">
+            {{ especies[a.especie] }}
+            @if (a.porte) { · {{ portes[a.porte] }} }
+            · {{ a.ong }}
+          </p>
+          @if (a.descricao) { <p class="quebra">{{ a.descricao }}</p> }
+        </div>
+
+        @if (resultado()?.id === a.id) {
+          <p [class]="resultado()!.ok ? 'success' : 'error'" role="status">{{ resultado()!.texto }}</p>
+        }
+
+        @if (!auth.logado()) {
+          <a class="button secondary" routerLink="/entrar" [queryParams]="{ voltar: '/adocao' }">Entre para adotar</a>
+        } @else if (escolhido() === a.id) {
+          <form (ngSubmit)="solicitar(a)">
+            <label [for]="'msg-' + a.id">Conte um pouco sobre você (opcional)</label>
+            <textarea [id]="'msg-' + a.id" name="mensagem" [(ngModel)]="mensagem" maxlength="500"></textarea>
+            <div class="actions espaco">
+              <button class="button" type="submit" [disabled]="enviando()">Enviar pedido</button>
+              <button class="button secondary" type="button" (click)="escolhido.set(null)">Cancelar</button>
+            </div>
+          </form>
+        } @else {
+          <button class="button" type="button" (click)="escolher(a.id)">Quero adotar</button>
+        }
+      </li>
+    }
+  </ul>
+}

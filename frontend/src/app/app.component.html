@@ -1,50 +1,49 @@
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
 <header class="topbar">
   <div class="container topbar-content">
-    <a class="brand" routerLink="/produtos">
-      CRUD PWA
+    <a class="brand" routerLink="/">
+      <span class="brand-badge"><img src="logo/petship-simbolo.png" alt="" width="30" height="30"></span>
+      Petship
     </a>
 
-    <div class="right-side">
-      <span
-        class="network-status"
-        [class.offline]="!online()"
-      >
-        <span class="status-dot"></span>
-        {{ online() ? 'Online' : 'Offline' }}
-      </span>
+    <span class="network-status" [class.offline]="!online()" role="status">
+      <span class="status-dot" aria-hidden="true"></span>
+      {{ online() ? 'Online' : 'Offline' }}
+    </span>
 
-      <nav>
-        <a
-          routerLink="/produtos"
-          routerLinkActive="active"
-          [routerLinkActiveOptions]="{ exact: true }"
-        >
-          Produtos
-        </a>
-
-        <a
-          routerLink="/produtos/novo"
-          routerLinkActive="active"
-        >
-          Novo produto
-        </a>
-      </nav>
-    </div>
+    <nav aria-label="Principal">
+      <a routerLink="/alertas" routerLinkActive="active">Perdidos</a>
+      <a routerLink="/adocao" routerLinkActive="active">Adoção</a>
+      @if (auth.logado()) {
+        <a routerLink="/meus-pets" routerLinkActive="active">Meus pets</a>
+        <button type="button" class="link" (click)="sair()">Sair</button>
+      } @else {
+        <a routerLink="/entrar" routerLinkActive="active">Entrar</a>
+      }
+    </nav>
   </div>
 </header>
 
 @if (!online()) {
-  <div class="offline-banner">
-    Você está offline. Dados já consultados podem ser exibidos pelo cache.
+  <div class="banner offline-banner" role="status">
+    Você está offline. Páginas e dados públicos já abertos continuam disponíveis pelo cache.
   </div>
 }
 
-<main class="container">
+@if (novaVersao()) {
+  <div class="banner update-banner" role="status">
+    Há uma nova versão do Petship.
+    <button type="button" class="button small" (click)="atualizar()">Atualizar</button>
+  </div>
+}
+
+<main id="conteudo" class="container" tabindex="-1">
   <router-outlet />
 </main>
 
 <footer class="footer">
   <div class="container">
-    Angular PWA + Service Worker + Node.js + PostgreSQL
+    Petship · PWA Angular + Node.js (Clean Architecture) + PostgreSQL
   </div>
 </footer>

@@ -1,0 +1,66 @@
+<section class="page-header">
+  <div>
+    <h1>{{ auth.usuario()?.tipo === 'ong' ? 'Animais da ONG' : 'Meus pets' }}</h1>
+    <p>Olá, {{ auth.usuario()?.nome }}.</p>
+  </div>
+  <a class="button" routerLink="/meus-pets/novo">Cadastrar pet</a>
+</section>
+
+<section class="card push-card">
+  @if (push.suportado) {
+    <p>
+      <strong>Notificações:</strong>
+      {{ push.ativo() ? 'ativas neste aparelho.' : 'receba um aviso quando alguém escanear a coleira.' }}
+    </p>
+    <button type="button" class="button small" [class.secondary]="push.ativo()" (click)="alternarNotificacoes()">
+      {{ push.ativo() ? 'Desativar notificações' : 'Ativar notificações' }}
+    </button>
+  } @else {
+    <p class="muted">
+      Para receber notificações, abra o Petship pelo app instalado (no iPhone: Compartilhar → Adicionar à Tela de Início).
+    </p>
+  }
+  @if (avisoPush()) {
+    <p role="status">{{ avisoPush() }}</p>
+  }
+</section>
+
+<div role="status" aria-live="polite">
+  @if (carregando()) {
+    <p>Carregando...</p>
+  } @else if (erro()) {
+    <div class="error">
+      {{ erro() }}
+      <button type="button" class="button small secondary" (click)="carregar()">Tentar de novo</button>
+    </div>
+  } @else if (pets().length === 0) {
+    <div class="card stack">
+      <p>Cadastre seu primeiro pet para gerar a coleira com QR code.</p>
+      <a class="button" routerLink="/meus-pets/novo">Cadastrar pet</a>
+    </div>
+  }
+</div>
+
+@if (!carregando() && !erro() && pets().length > 0) {
+  <ul class="grid lista-pets">
+    @for (pet of pets(); track pet.id) {
+      <li class="card">
+        <a class="pet-link" [routerLink]="['/meus-pets', pet.id]">
+          @if (pet.fotoUrl) {
+            <img class="foto-pet" [src]="pet.fotoUrl" [alt]="'Foto de ' + pet.nome" loading="lazy">
+          } @else {
+            <div class="foto-pet sem-foto" aria-hidden="true">🐾</div>
+          }
+          <h2>{{ pet.nome }}</h2>
+        </a>
+        <p class="muted">
+          {{ especies[pet.especie] }} · {{ pet.totalLeituras }} leitura(s)
+          @if (pet.disponivelAdocao) { · para adoção }
+        </p>
+        @if (pet.perdido) {
+          <span class="selo-perdido">PERDIDO</span>
+        }
+      </li>
+    }
+  </ul>
+}

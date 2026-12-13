@@ -1,0 +1,67 @@
+<section class="page-header">
+  <div>
+    <h1>{{ editando ? 'Editar pet' : 'Cadastrar pet' }}</h1>
+    <p>{{ editando ? 'Altere os dados e salve.' : 'Depois de salvar, você gera a coleira com QR code.' }}</p>
+  </div>
+</section>
+
+<section class="card form-estreito">
+  @if (carregando()) {
+    <p role="status">Carregando...</p>
+  } @else {
+    @if (erro()) {
+      <p class="error" role="alert">{{ erro() }}</p>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="salvar()" novalidate>
+      <label for="nome">Nome</label>
+      <input id="nome" formControlName="nome" maxlength="60" required>
+      @if (form.controls.nome.touched && form.controls.nome.invalid) {
+        <small class="field-error">Informe o nome do pet.</small>
+      }
+
+      <label for="especie">Espécie</label>
+      <select id="especie" formControlName="especie">
+        <option value="cao">Cão</option>
+        <option value="gato">Gato</option>
+        <option value="outro">Outro</option>
+      </select>
+
+      <label for="porte">Porte</label>
+      <select id="porte" formControlName="porte">
+        <option value="">Não informado</option>
+        <option value="pequeno">Pequeno</option>
+        <option value="medio">Médio</option>
+        <option value="grande">Grande</option>
+      </select>
+
+      <label for="descricao">Descrição (cor, sinais, comportamento)</label>
+      <textarea id="descricao" formControlName="descricao" maxlength="500"></textarea>
+
+      @if (!editando) {
+        <label for="foto">Foto (até 5 MB)</label>
+        <input id="foto" type="file" accept="image/jpeg,image/png,image/webp" (change)="escolherFoto($event)">
+        @if (erroFoto()) {
+          <small class="field-error" role="alert">{{ erroFoto() }}</small>
+        }
+        @if (previa(); as url) {
+          <img class="foto-pet previa" [src]="url" alt="Prévia da foto escolhida">
+        }
+      }
+
+      @if (auth.usuario()?.tipo === 'ong') {
+        <label class="check espaco">
+          <input type="checkbox" formControlName="disponivelAdocao">
+          Disponível para adoção (aparece na vitrine)
+        </label>
+      }
+
+      <div class="actions espaco">
+        <a class="button secondary" [routerLink]="editando ? ['/meus-pets', id()] : ['/meus-pets']">Cancelar</a>
+        <button class="button" type="submit" [disabled]="salvando()">
+          {{ salvando() ? 'Salvando...' : 'Salvar' }}
+        </button>
+      </div>
+    </form>
+  }
+</section>

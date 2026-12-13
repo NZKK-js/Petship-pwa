@@ -1,0 +1,55 @@
+<section class="page-header">
+  <div>
+    <h1>Pets perdidos perto de você</h1>
+    <p>Viu algum deles? Se ele tiver coleira Petship, escaneie o QR.</p>
+  </div>
+</section>
+
+<section class="card busca">
+  <form class="linha" (ngSubmit)="buscar()">
+    <label for="raio">Raio</label>
+    <select id="raio" name="raio" [(ngModel)]="raioKm">
+      <option [ngValue]="1">1 km</option>
+      <option [ngValue]="5">5 km</option>
+      <option [ngValue]="10">10 km</option>
+      <option [ngValue]="20">20 km</option>
+    </select>
+    <button class="button" type="submit" [disabled]="carregando()">
+      {{ carregando() ? 'Buscando...' : 'Usar minha localização' }}
+    </button>
+  </form>
+</section>
+
+<div role="status" aria-live="polite">
+  @if (erro()) {
+    <p class="error">{{ erro() }}</p>
+  }
+  @if (alertas(); as lista) {
+    @if (lista.length === 0) {
+      <p class="card">Nenhum alerta ativo num raio de {{ raioKm }} km. Boa notícia!</p>
+    } @else {
+      <p>{{ lista.length }} alerta(s) encontrado(s).</p>
+    }
+  }
+</div>
+
+@if (alertas(); as lista) {
+  <ul class="grid lista-pets">
+    @for (a of lista; track a.id) {
+      <li class="card stack">
+        @if (a.pet.fotoUrl) {
+          <img class="foto-pet" [src]="a.pet.fotoUrl" [alt]="'Foto de ' + a.pet.nome" loading="lazy">
+        } @else {
+          <div class="foto-pet sem-foto" aria-hidden="true">🐾</div>
+        }
+        <div>
+          <span class="selo-perdido">PERDIDO</span>
+          <h2>{{ a.pet.nome }}</h2>
+          <p class="muted">{{ especies[a.pet.especie] }} · a {{ a.distanciaKm | number: '1.1-1' }} km · desde {{ a.criadoEm | date: 'short' }}</p>
+          @if (a.descricao) { <p class="quebra">{{ a.descricao }}</p> }
+          <a [href]="linkDoMapa(a.lat, a.lng)" target="_blank" rel="noopener noreferrer">Ver área no mapa</a>
+        </div>
+      </li>
+    }
+  </ul>
+}

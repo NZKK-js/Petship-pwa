@@ -1,6 +1,14 @@
 {
   "$schema": "./node_modules/@angular/service-worker/config/schema.json",
   "index": "/index.html",
+  "navigationUrls": [
+    "/**",
+    "!/api/**",
+    "!/health",
+    "!/**/*.*",
+    "!/**/*__*",
+    "!/**/*__*/**"
+  ],
   "assetGroups": [
     {
       "name": "app",
@@ -9,6 +17,7 @@
         "files": [
           "/index.html",
           "/manifest.webmanifest",
+          "/favicon.png",
           "/*.css",
           "/*.js"
         ]
@@ -21,23 +30,46 @@
       "resources": {
         "files": [
           "/icons/**",
-          "/**/*.(svg|jpg|jpeg|png|webp|gif|woff|woff2|ttf|otf)"
+          "/logo/**"
         ]
       }
     }
   ],
   "dataGroups": [
     {
-      "name": "products-api",
+      "name": "pagina-publica-do-qr",
       "urls": [
-        "/api/products",
-        "/api/products/**"
+        "/api/public/coleiras/*"
       ],
       "cacheConfig": {
         "strategy": "freshness",
-        "maxSize": 100,
+        "maxSize": 50,
+        "maxAge": "1d",
+        "timeout": "4s"
+      }
+    },
+    {
+      "name": "vitrine-e-alertas",
+      "urls": [
+        "/api/public/adocoes",
+        "/api/public/alertas"
+      ],
+      "cacheConfig": {
+        "strategy": "freshness",
+        "maxSize": 30,
         "maxAge": "1h",
-        "timeout": "3s"
+        "timeout": "4s"
+      }
+    },
+    {
+      "name": "fotos-dos-pets",
+      "urls": [
+        "/api/fotos/*"
+      ],
+      "cacheConfig": {
+        "strategy": "performance",
+        "maxSize": 200,
+        "maxAge": "7d"
       }
     }
   ]

@@ -1,0 +1,69 @@
+<div role="status" aria-live="polite">
+  @switch (estado()) {
+    @case ('carregando') {
+      <p>Carregando...</p>
+    }
+    @case ('nao-encontrado') {
+      <section class="card stack publico">
+        <h1>Coleira não encontrada</h1>
+        <p>Este QR não está ativo. Se você encontrou um animal, veja os alertas de pets perdidos na sua região.</p>
+        <a class="button" routerLink="/alertas">Ver pets perdidos perto de mim</a>
+      </section>
+    }
+    @case ('erro') {
+      <section class="card stack publico">
+        <h1>Sem conexão</h1>
+        <p>Não foi possível abrir a página do pet. Verifique a internet e tente de novo.</p>
+      </section>
+    }
+  }
+</div>
+
+@if (estado() === 'ok' && pet(); as p) {
+  <section class="card stack publico">
+    @if (p.perdido) {
+      <p class="selo-perdido grande">PERDIDO</p>
+    }
+    @if (p.fotoUrl) {
+      <img class="foto-pet" [src]="p.fotoUrl" [alt]="'Foto de ' + p.nome">
+    }
+    <h1>Olá! Eu sou {{ p.nome }}.</h1>
+    <p class="muted">
+      {{ especies[p.especie] }}
+      @if (p.porte) { · porte {{ portes[p.porte].toLowerCase() }} }
+    </p>
+    @if (p.perdido) {
+      <p><strong>Estou perdido e minha família está me procurando.</strong></p>
+      @if (p.alertaDescricao) {
+        <p class="quebra">{{ p.alertaDescricao }}</p>
+      }
+    }
+
+    @if (enviado()) {
+      <p class="success" role="status">Obrigado! O tutor foi avisado agora mesmo.</p>
+    } @else {
+      <form [formGroup]="form" (ngSubmit)="avisar()" novalidate>
+        <h2>Encontrei este pet</h2>
+        <label class="check">
+          <input type="checkbox" formControlName="compartilharLocal">
+          Compartilhar minha localização aproximada (~100 m)
+        </label>
+
+        <label for="mensagem">Mensagem para o tutor (opcional)</label>
+        <textarea id="mensagem" formControlName="mensagem" maxlength="300" placeholder="Ex.: Está comigo na padaria da esquina."></textarea>
+
+        <label for="contato">Seu contato (opcional)</label>
+        <input id="contato" formControlName="contato" maxlength="120" autocomplete="tel" placeholder="Telefone ou e-mail">
+        <small class="muted">Só o tutor vê o que você escrever aqui.</small>
+
+        @if (erro()) {
+          <p class="error" role="alert">{{ erro() }}</p>
+        }
+
+        <button class="button grande espaco" type="submit" [disabled]="enviando()">
+          {{ enviando() ? 'Avisando...' : 'Avisar o tutor' }}
+        </button>
+      </form>
+    }
+  </section>
+}

@@ -1,11 +1,12 @@
 {
-  "name": "crud-pwa-frontend",
+  "name": "petship-frontend",
   "version": "1.0.0",
   "private": true,
   "scripts": {
     "start": "ng serve --host 0.0.0.0 --port 4200 --poll 1000",
     "start:pwa": "ng serve --host 0.0.0.0 --port 4200 --poll 1000 --configuration production",
-    "build": "ng build"
+    "build": "ng build",
+    "start:local": "ng serve --port 4200 --proxy-config proxy.local.json"
   },
   "dependencies": {
     "@angular/common": "^22.0.0",
