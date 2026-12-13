@@ -1,0 +1,86 @@
+<style>
+  body { font: 13px/1.5 Inter, system-ui, sans-serif; margin: 0; padding: 16px; color: var(--figma-color-text); background: var(--figma-color-bg); }
+  h1 { font-size: 15px; margin: 0 0 4px; }
+  p { margin: 0 0 12px; color: var(--figma-color-text-secondary); }
+  .passo { border: 1px solid var(--figma-color-border); border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; }
+  .passo strong { display: block; margin-bottom: 6px; }
+  label.botao { display: inline-block; padding: 6px 12px; border-radius: 6px; background: var(--figma-color-bg-secondary); border: 1px solid var(--figma-color-border); cursor: pointer; }
+  input[type=file] { display: none; }
+  label.link { margin-left: 8px; text-decoration: underline; cursor: pointer; color: var(--figma-color-text-secondary); }
+  .contagem { margin-left: 8px; color: var(--figma-color-text-secondary); }
+  .contagem.ok { color: var(--figma-color-text-success, #14ae5c); font-weight: 600; }
+  button { width: 100%; padding: 10px; border: 0; border-radius: 6px; background: #0F766E; color: #fff; font-weight: 600; font-size: 13px; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+  #status { margin-top: 12px; min-height: 40px; white-space: pre-line; }
+  .erro { color: var(--figma-color-text-danger, #f24822); }
+  .feito { color: var(--figma-color-text-success, #14ae5c); font-weight: 600; }
+</style>
+
+<h1>Petship · Montar protótipo</h1>
+<p>Cria as páginas, os estilos, os frames, os hotspots e as ligações do protótipo a partir das telas do <code>petship-telas-figma.zip</code>.</p>
+
+<div class="passo">
+  <strong>1. Pasta <code>desktop</code></strong>
+  <label class="botao">Escolher pasta<input id="desktop" data-tamanho="desktop" type="file" accept="image/png" webkitdirectory multiple></label>
+  <label class="link">ou selecionar os arquivos<input data-tamanho="desktop" type="file" accept="image/png" multiple></label>
+  <span class="contagem" id="contagem-desktop">nenhuma imagem</span>
+</div>
+
+<div class="passo">
+  <strong>2. Pasta <code>mobile</code></strong>
+  <label class="botao">Escolher pasta<input id="mobile" data-tamanho="mobile" type="file" accept="image/png" webkitdirectory multiple></label>
+  <label class="link">ou selecionar os arquivos<input data-tamanho="mobile" type="file" accept="image/png" multiple></label>
+  <span class="contagem" id="contagem-mobile">nenhuma imagem</span>
+</div>
+
+<button id="montar" disabled>3. Montar no Figma</button>
+<div id="status"></div>
+
+<script>
+  const arquivos = { desktop: [], mobile: [] };
+  const status = document.getElementById('status');
+  const botao = document.getElementById('montar');
+  const enviar = (msg) => parent.postMessage({ pluginMessage: msg }, '*');
+
+  for (const entrada of document.querySelectorAll('input[type=file]')) {
+    const tamanho = entrada.dataset.tamanho;
+    entrada.addEventListener('change', (e) => {
+      arquivos[tamanho] = [...e.target.files].filter((f) => f.name.toLowerCase().endsWith('.png'));
+      const el = document.getElementById(`contagem-${tamanho}`);
+      el.textContent = `${arquivos[tamanho].length} imagens`;
+      el.className = arquivos[tamanho].length ? 'contagem ok' : 'contagem';
+      botao.disabled = !(arquivos.desktop.length || arquivos.mobile.length);
+    });
+  }
+
+  botao.addEventListener('click', async () => {
+    botao.disabled = true;
+    status.className = '';
+    enviar({ tipo: 'inicio' });
+    let n = 0;
+    const total = arquivos.desktop.length + arquivos.mobile.length;
+    for (const tamanho of ['desktop', 'mobile']) {
+      for (const arquivo of arquivos[tamanho]) {
+        status.textContent = `Lendo imagens: ${++n}/${total}`;
+        const bytes = new Uint8Array(await arquivo.arrayBuffer());
+        const nome = arquivo.name.replace(/\.png$/i, '').normalize('NFC');
+        enviar({ tipo: 'imagem', tamanho, nome, bytes, modificado: arquivo.lastModified });
+      }
+    }
+    enviar({ tipo: 'montar' });
+  });
+
+  window.onmessage = ({ data }) => {
+    const msg = data.pluginMessage;
+    if (!msg) return;
+    if (msg.tipo === 'progresso') status.textContent = msg.texto;
+    if (msg.tipo === 'erro') { status.className = 'erro'; status.textContent = `Erro: ${msg.mensagem}`; botao.disabled = false; }
+    if (msg.tipo === 'pronto') {
+      const r = msg.resumo;
+      status.className = 'feito';
+      status.textContent = `Pronto! ${r.frames} frames e ${r.ligacoes} ligações em: ${r.paginas.join(', ')} + Estilos.\n` +
+        'Agora: Prototype → Device (Mobile: iPhone 14 · Desktop: Custom size 1440×900) e clique em Present ▶.';
+      botao.disabled = false;
+    }
+  };
+</script>
